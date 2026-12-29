@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your chai · How India makes chai</title>
+<meta name="claude:search" content="An interactive kitchen story where you drag water, milk, spices, tea and sugar into a hand-drawn pan and turn a big stove knob. The pan warms, boils, and can boil over or burn; readers from a chai survey speak up about each ingredient and small charts show where your recipe sits among 194 people. Pour the finished chai into a cup, mug, steel tumbler or cutting glass and watch it fill.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="frame">
+<main class="kitchen" id="kitchen">
+
+
+
+  <!-- LEFT: only ever two things — the state and a voice, or what your choice means -->
+  <section class="col-story" aria-live="polite">
+    <div class="story" id="story"></div>
+  </section>
+
+  <!-- CENTRE: the pan, or the pour -->
+  <section class="col-pan">
+    <div class="stage" id="stage">
+      <div class="stove" id="stove">
+        <svg class="pan" id="pan" viewBox="-40 -40 500 500" role="img" aria-label="Pan on the stove">
+          <defs>
+            <filter id="hobShadow" x="-20%" y="-20%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#3b2510" flood-opacity=".38"/>
+            </filter>
+            <filter id="panShadow" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="6" dy="14" stdDeviation="11" flood-color="#000" flood-opacity=".55"/>
+            </filter>
+            <filter id="gShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="2" dy="4" stdDeviation="2.5" flood-color="#000" flood-opacity=".6"/>
+            </filter>
+            <linearGradient id="hob" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2c2c2f"/><stop offset=".55" stop-color="#1b1b1d"/><stop offset="1" stop-color="#141416"/>
+            </linearGradient>
+            <linearGradient id="hobGloss" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#1e1e20"/>
+            </linearGradient>
+            <radialGradient id="rimG" cx="40%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#5a5a5e"/><stop offset=".7" stop-color="#2e2e31"/><stop offset="1" stop-color="#1c1c1e"/>
+            </radialGradient>
+            <radialGradient id="metal" cx="45%" cy="40%" r="65%">
+              <stop offset="0" stop-color="#5b5550"/><stop offset=".75" stop-color="#3a3531"/><stop offset="1" stop-color="#2a2623"/>
+            </radialGradient>
+            <radialGradient id="sheen" cx="35%" cy="30%" r="70%">
+              <stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+              <stop offset=".72" stop-color="#ff8a2a" stop-opacity="0"/><stop offset=".86" stop-color="#ff7a1a" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="scorchG" cx="50%" cy="50%" r="50%">
+              <stop offset=".35" stop-color="#120804" stop-opacity=".95"/><stop offset=".8" stop-color="#2a1206" stop-opacity=".85"/><stop offset="1" stop-color="#5a2a0c" stop-opacity=".6"/>
+            </radialGradient>
+            <clipPath id="panClip"><circle cx="210" cy="210" r="150"/></clipPath>
+          </defs>
+
+          <!-- the hob: a black glass plate, a burner ring, cast-iron grate arms -->
+          <g filter="url(#hobShadow)">
+            <rect x="-30" y="-30" width="480" height="480" rx="44" fill="url(#hob)"/>
+          </g>
+          <rect x="-30" y="-30" width="480" height="480" rx="44" fill="url(#hobGloss)"/>
+          <rect x="-29" y="-29" width="478" height="478" rx="43" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.5"/>
+          <circle cx="210" cy="210" r="200" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="10"/>
+          <circle cx="210" cy="210" r="194" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2"/>
+
+          <!-- spilt milk on the stove, under the pan -->
+          <path id="puddle" fill="#f3e9d6" opacity="0"/>
+
+          <g id="flames" opacity="0">
+            <circle cx="210" cy="210" r="205" fill="url(#flameGlow)"/>
+            <g id="flameTips"></g>
+          </g>
+
+          <!-- grate arms, peeking out from under the pan -->
+          <g filter="url(#gShadow)" fill="url(#iron)">
+            <rect x="200" y="-14" width="20" height="96" rx="5"/><rect x="200" y="338" width="20" height="96" rx="5"/>
+            <rect x="-14" y="200" width="96" height="20" rx="5"/><rect x="338" y="200" width="96" height="20" rx="5"/>
+          </g>
+          <!-- the pan itself: lifts and tips toward the cup when you pour -->
+          <g id="panBody">
+            <!-- handle, down-left -->
+            <g transform="rotate(45 210 210)" filter="url(#panShadow)">
+              <rect x="192" y="372" width="36" height="36" fill="#3c3c3f"/>
+              <rect x="184" y="402" width="52" height="132" rx="12" fill="#232325"/>
+              <rect x="190" y="410" width="6" height="112" rx="3" fill="#fff" opacity=".08"/>
+            </g>
+
+            <g filter="url(#panShadow)">
+              <circle cx="210" cy="210" r="178" fill="url(#rimG)"/>
+            </g>
+          <circle cx="210" cy="210" r="177" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
+          <circle cx="210" cy="210" r="164" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="4"/>
+          <circle cx="210" cy="210" r="152" fill="url(#metal)"/>
+
+          <g clip-path="url(#panClip)" id="panFill">
+            <circle id="stain" cx="210" cy="210" r="150" fill="none" stroke="#6b3a17" stroke-width="0" opacity=".55"/>
+            <circle id="liquid" cx="210" cy="210" r="150" fill="#d8e6e6" opacity="0"/>
+            <g id="granules"></g>
+            <g id="items"></g>
+            <path id="foam" fill="#f8f1e3" opacity="0"/>
+            <g id="bubblesG"></g>
+            <circle id="scorch" cx="210" cy="210" r="150" fill="url(#scorchG)" opacity="0"/>
+          </g>
+          <circle cx="210" cy="210" r="152" fill="url(#sheen)" pointer-events="none"/>
+          <!-- foam spilling over the rim -->
+          <path id="overflow" fill="#f6eedd" stroke="#e2d3b8" stroke-width="2" opacity="0"/>
+          </g>
+          <!-- your cup, set down on the counter beside the stove, seen from above -->
+          <g id="cupTop" opacity="0"></g>
+          <circle id="dropRing" cx="210" cy="210" r="160" fill="none" stroke="#A8321F" stroke-width="4" stroke-dasharray="10 10" opacity="0"/>
+        </svg>
+        <div class="steam" id="steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="steam cup-top" id="cupSteamTop" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+
+      <!-- pour scene -->
+      <div class="pour" id="pour" hidden>
+        <svg id="pourSvg" viewBox="0 0 420 520" role="img" aria-label="Chai being poured"></svg>
+        <div class="steam cup-steam" id="cupSteam" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="knobs">
+        <button class="knob again" id="heatBtn" aria-label="Make it again" hidden>
+          <svg class="ic-flame" viewBox="0 0 64 64" aria-hidden="true"><path class="fl-o" d="M32 6c3 10 14 16 14 30a14 14 0 0 1-28 0c0-8 4-12 7-16 1 6 4 8 6 9-1-9 0-16 1-23z"/><path class="fl-i" d="M32 30c2 5 7 8 7 14a7 7 0 0 1-14 0c0-4 2-6 4-8 0 3 2 4 3 4 0-4-1-7 0-10z"/></svg>
+          <svg class="ic-again" viewBox="0 0 64 64" aria-hidden="true"><path d="M46 20a18 18 0 1 0 4 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M50 8v14H36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="knob small" id="pourBtn" aria-label="Pour" hidden>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 18h28l-4 34a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M21 30h22" stroke="currentColor" stroke-width="3"/><path d="M28 12c-3-3 3-5 0-8M36 12c-3-3 3-5 0-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+        <button class="card-btn" id="viewTog" hidden>What’s in my chai? <span aria-hidden="true">→</span></button>
+      </div>
+      <!-- a reader chimes in, as a message at the bottom left, beside the knob -->
+      <div class="say" id="say" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- RIGHT: larder, or the vessels -->
+  <section class="col-larder" aria-label="Ingredients">
+    <div id="larder">
+      <div class="shelf liquids" id="shLiquid"></div>
+      <p class="box-lb">spices</p>
+      <div class="shelf grid" id="shSpice"></div>
+      <p class="box-lb">tea &amp; sweet</p>
+      <div class="shelf strip" id="shTea"></div>
+    </div>
+    <div class="vessels" id="vessels" hidden></div>
+    <!-- once it's poured: give your chai a name, and it becomes the card's title -->
+    <form class="namer" id="namer" hidden>
+      <p class="nm-hint">Give it a name</p>
+      <label class="nm-line" for="chaiName">What’s in my</label>
+      <div class="nm-row"><input id="chaiName" maxlength="32" placeholder="chai" autocomplete="off" spellcheck="false"><span aria-hidden="true">?</span></div>
+      <button type="submit">See the recipe <span aria-hidden="true">→</span></button>
+    </form>
+  </section>
+
+  <!-- BOTTOM: temperature and what went in -->
+  <section class="col-chart">
+    <div class="chart-box"><svg id="chart" class="chart" aria-label="Temperature over time, with ingredients as they went in"></svg></div>
+
+    <!-- the stove's controls: a regulator you can turn, and three flames you can tap -->
+    <div class="heat" id="heat" role="group" aria-label="Flame">
+      <button class="reg" id="reg" role="slider" aria-label="Flame regulator" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-valuetext="off">
+        <svg viewBox="-64 -64 128 128" aria-hidden="true">
+          <defs>
+            <radialGradient id="kSteel" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#f7f5f1"/><stop offset=".55" stop-color="#cdc9c2"/><stop offset="1" stop-color="#8e8982"/></radialGradient>
+            <radialGradient id="kCap" cx="60%" cy="70%" r="80%"><stop offset="0" stop-color="#f2efea"/><stop offset="1" stop-color="#bdb8b0"/></radialGradient>
+            <linearGradient id="kGrip" x1="0" x2="1"><stop offset="0" stop-color="#8d8880"/><stop offset=".5" stop-color="#f3f0eb"/><stop offset="1" stop-color="#857f77"/></linearGradient>
+            <filter id="kShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs>
+          <g class="reg-ticks">
+            <circle class="t0" r="3.5" cx="-54" cy="0"/><circle class="t1" r="4" cx="-27" cy="-46.8"/>
+            <circle class="t2" r="5" cx="27" cy="-46.8"/><circle class="t3" r="6" cx="54" cy="0"/>
+            <text x="-54" y="17" text-anchor="middle">off</text>
+          </g>
+          <circle class="reg-base" r="40" cy="6" filter="url(#kShadow)"/>
+          <g class="reg-dial">
+            <circle class="reg-body" r="40"/>
+            <circle class="reg-cap" r="28"/>
+            <rect class="reg-grip" x="-7" y="-38" width="14" height="50" rx="7"/>
+            <circle class="reg-dot" cy="-30" r="3.2"/>
+          </g>
+        </svg>
+      </button>
+      <div class="lvls">
+        <button class="lvl" data-l="3" aria-pressed="false"><span>faster</span><i></i><i></i><i></i></button>
+        <button class="lvl" data-l="2" aria-pressed="false"><span>fast</span><i></i><i></i></button>
+        <button class="lvl" data-l="1" aria-pressed="false"><span>slow</span><i></i></button>
+      </div>
+    </div>
+  </section>
+  <!-- THE END: your cup on the left, its recipe card beside it -->
+  <section class="col-others" id="others" hidden aria-label="Other readers' chai">
+    <h3>What’s in theirs? <span>The readers whose chai is closest to yours</span></h3>
+    <div class="oth-strip" tabindex="0"></div>
+  </section>
+  <section class="rcard" id="rcard" aria-label="Your chai, as a recipe card" hidden><article class="rc" id="rcardBody"></article></section>
+</main>
+  <section class="deck" id="deck" hidden aria-label="Every reader's chai">
+    <div class="dk-bar">
+      <button class="dk-only" aria-pressed="false">With comments only</button>
+      <span class="dk-n" aria-live="polite"></span>
+      <button class="dk-x-btn" aria-label="Close">Close ×</button>
+    </div>
+    <div class="dk-grid" tabindex="0"></div>
+  </section>
+</div>
+
+<div class="ghost-drag" id="ghost" aria-hidden="true"></div>
+<svg id="guide" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6L1 11" fill="none" stroke="#A8321F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ahg-up" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6L1 11" fill="none" stroke="#C0392B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ahg-down" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L11 6L1 11" fill="none" stroke="#2F6FB0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g id="guideG"></g></svg>
+
+<script src="data/chai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

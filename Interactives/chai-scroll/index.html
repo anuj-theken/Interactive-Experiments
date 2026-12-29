@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Kind of Chai Person Are You?</title>
+<meta name="description" content="194 readers of First Principles told us how they make their chai. Answer as you scroll and find out what kind of chai person you are.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What kind of chai person are you?">
+<meta property="og:description" content="194 readers told us how they make their chai. No one’s is quite the same. Find out where yours sits.">
+<link rel="preload" href="assets/fonts/Reckless-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="data/chai.js"></script>
+<script src="data/india.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="tag">First Principles</div>
+  <h1>How do you make your chai?</h1>
+  <div class="hero-crowd" id="heroCrowd"></div>
+  <p class="friend" id="friend" hidden></p>
+  <p class="by"><i>by</i> <a href="https://the-ken.com/writers/rohin/" target="_blank" rel="noopener">Rohin Dharmakumar</a> and <a href="https://the-ken.com/writers/anuj_269/" target="_blank" rel="noopener">Anuj Debnath</a></p>
+  <p class="cue" aria-hidden="true">Scroll ↓</p>
+</header>
+
+<section class="deck" id="deck" aria-label="Readers’ chai cards">
+  <div class="deck-pin">
+    <div class="deck-head">
+      <div class="kick">The responses</div>
+      <p class="deck-t"><span data-n="n"></span> readers told us exactly how they make their chai. No two cups came out the same. Here are a few.</p>
+    </div>
+    <div class="pile" id="pile"></div>
+    <div class="deck-ui">
+      <span class="deck-n" id="deckN"></span>
+      <button type="button" class="btn" id="deckShare">Share this card</button>
+      <button type="button" class="btn ghost" id="deckMore">Show me another ↻</button>
+    </div>
+  </div>
+  <div class="deck-steps" id="deckSteps"></div>
+</section>
+
+<main class="story" id="story">
+<section class="scrolly">
+  <div class="graphic">
+  <div class="stage" id="stage" aria-hidden="false">
+    <div class="chart" id="chart">
+      <p class="cap" id="cap"></p>
+      <svg id="svg"></svg>
+      <div class="bigcup" id="bigcup"></div>
+      <div class="final" id="final" hidden></div>
+    </div>
+    <div class="mine" id="mine"><div class="mine-cup" id="mineCup"></div><div class="mine-tx"><div class="mine-k">Your chai</div><div class="mine-name" id="mineName"></div><div class="mine-list" id="mineList"></div></div></div>
+    <div class="dock" id="dock" aria-live="polite"></div>
+  </div>
+  </div>
+  <div class="steps">
+    <section data-ch="intro" class="step" data-scene="scatter"><div class="card">
+      <p>Tea is a household drink across the world. It creates rituals and little communities around the habit of making and drinking it.</p>
+      <p>So we asked our readers how they make their chai, and found that no one’s tea is quite the same. You might feel the same way.</p>
+    </div></section>
+  </div>
+</section>
+<section class="interlude" data-ch="intro"><div class="il-inner">
+      <h2 class="il-h"><span class="il-big"><span data-count="190">190</span> of 194</span> recipes were one of a kind.</h2>
+      <p>Only four readers make their chai exactly like someone else. And they came from every age, from their early twenties to well past 65.</p>
+      <figure class="il-fig" data-fig="age"></figure>
+      <p class="il-note">Readers by age. Four didn’t say.</p>
+    </div></section>
+<section class="scrolly">
+  <div class="graphic"></div>
+  <div class="steps">
+    <section data-ch="intro" class="step" data-scene="grid"><div class="card">
+      <div class="card-art" data-art="trio"></div>
+      <h2 class="q">What kind of a chai person are you?</h2>
+    </div></section>
+    <section data-ch="milk" class="step" data-scene="grid"><div class="card">
+      <p>People make it in all kinds of ways. Tea, spices, milk (maybe).</p>
+      <p>The first thing that goes in is milk. Or does it?</p>
+    </div></section>
+    <section data-ch="milk" class="step" data-scene="grid"><div class="card">
+      <h2 class="q">How much milk do you put in your tea?</h2>
+      <div class="chips" data-k="milk">
+        <button data-v="0">None</button><button data-v="1">A splash</button><button data-v="2">A quarter</button><button data-v="3">About half</button><button data-v="4">Mostly milk</button><button data-v="5">All milk</button>
+      </div>
+    </div></section>
+    <section data-ch="milk" class="step" data-scene="milk"><div class="card">
+      <p>Let’s see how everyone else does it.</p>
+      <p><span data-t="milkRes"></span> About half milk is the favourite (<span class="hl" data-n="milkHalf"></span> people). <span data-n="milkNone"></span> skip it entirely.</p>
+    </div></section>
+    <section data-ch="milk" class="step" data-scene="milkIn"><div class="card">
+      <p>And milk rarely goes in first. Most people wait for the water to boil (<span class="hl" data-n="milkAtBoil"></span> of them). Some never let it near the stove: it goes straight into the cup.</p>
+    </div></section>
+  </div>
+</section>
+<section class="interlude" data-ch="milk"><div class="il-inner">
+      <h2 class="il-h">What milk goes in</h2>
+      <p>Toned milk is the household default: <span class="hl">85</span> readers use it. Full-cream comes a distant second. A handful use plant milk, condensed milk or even milk powder.</p>
+      <figure class="il-fig" data-fig="milkType"></figure>
+      <p class="il-note">Each glass is two readers. Those who skip milk aren’t shown.</p>
+    </div></section>
+<section class="scrolly">
+  <div class="graphic"></div>
+  <div class="steps">
+    <section data-ch="tea" class="step" data-scene="grid"><div class="card">
+      <p>Now the tea leaves. These go in at all sorts of times.</p>
+      <h2 class="q">When do you add yours?</h2>
+      <div class="chips" data-k="teaIn">
+        <button data-v="0">In the cold water</button><button data-v="1">As it heats</button><button data-v="2">Once it boils</button><button data-v="3">After the heat’s off</button><button data-v="4">In the cup</button>
+      </div>
+    </div></section>
+    <section data-ch="tea" class="step" data-scene="teaIn"><div class="card">
+      <p><span data-t="teaRes"></span> <span class="hl" data-n="teaAtBoil"></span> add tea once the water’s boiling.</p>
+    </div></section>
+    <section data-ch="colour" class="step" data-scene="teaType"><div class="card">
+      <p>Did you know the tea you use changes the colour? CTC makes it darker and stronger. Darjeeling stays lighter.</p>
+      <p>That’s why most Darjeeling fans drink it black or with just a splash.</p>
+    </div></section>
+    <section data-ch="colour" class="step" data-scene="teaType"><div class="card">
+      <h2 class="q">What do you use? How much?</h2>
+      <div class="chips" data-k="tea">
+        <button data-v="ctc">CTC</button><button data-v="leaf">Loose leaf</button><button data-v="assam">Assam</button><button data-v="darjeeling">Darjeeling</button><button data-v="dust">Tea dust</button><button data-v="bag">Tea bag</button><button data-v="unsure">Whatever’s at home</button>
+      </div>
+      <div class="chips" data-k="amt">
+        <button data-v="0">Under ½ tsp</button><button data-v="1">½ tsp</button><button data-v="2">1 tsp</button><button data-v="3">1½ tsp</button><button data-v="4">2 tsp or more</button>
+      </div>
+    </div></section>
+    <section data-ch="colour" class="step" data-scene="yourcup"><div class="card">
+      <h2 class="q">This is your colour.</h2>
+      <p data-t="shadeName"></p>
+    </div></section>
+    <section data-ch="colour" class="step" data-scene="shade"><div class="card">
+      <p data-t="shadeRes"></p>
+    </div></section>
+    <section data-ch="boil" class="step" data-scene="shade"><div class="card">
+      <p>But it’s not done yet. Most of us heat it till it’s about to overflow, take it off, and do it again.</p>
+      <h2 class="q">How many times do you let it boil?</h2>
+      <div class="chips" data-k="boils">
+        <button data-v="0">I don’t</button><button data-v="1">Once</button><button data-v="2">Twice</button><button data-v="3">Three times or more</button><button data-v="4">I let it simmer</button>
+      </div>
+    </div></section>
+    <section data-ch="boil" class="step" data-scene="shadeBoil"><div class="card">
+      <p data-t="boilRes"></p>
+    </div></section>
+    <section data-ch="boil" class="step" data-scene="boils"><div class="card">
+      <p>Every boil pulls more tannins out of the leaves. That’s what gives chai its colour and body.</p>
+      <p>Milk softens them, which is why a long-boiled milky chai tastes rich, not bitter.</p>
+    </div></section>
+  </div>
+</section>
+<section class="interlude" data-ch="boil"><div class="il-inner">
+      <h2 class="il-h">And the sugar</h2>
+      <p>Almost a third of readers take <span class="hl">no sugar at all</span>. Those who do mostly keep it to a spoon or less. Jaggery has 18 fans. Honey has four.</p>
+      <figure class="il-fig" data-fig="sweet"></figure>
+      <p class="il-note">Each cube is two readers.</p>
+    </div></section>
+<section class="scrolly">
+  <div class="graphic"></div>
+  <div class="steps">
+    <section data-ch="company" class="step" data-scene="cups"><div class="card">
+      <div class="card-art" data-art="chat"></div>
+      <p>People love talking about tea: what they use, how they like it, whose mum makes it best.</p>
+      <p>And it’s rarely a solo thing. Only <span class="hl">1 in 4</span> of our readers makes a single cup. Most make two.</p>
+    </div></section>
+    <section data-ch="place" class="step" data-scene="where"><div class="card">
+      <p>Where you live changes the conversation. And the spices.</p>
+    </div></section>
+    <section data-ch="spice" class="step" data-scene="grid"><div class="card">
+      <p>Spices are what make each chai yours.</p>
+      <h2 class="q">What do you drop in?</h2>
+      <p class="hint">Pick as many as you like.</p>
+      <div class="chips" data-k="spices" data-multi>
+        <button data-v="ginger">Ginger</button><button data-v="cardamom">Cardamom</button><button data-v="clove">Clove</button><button data-v="cinnamon">Cinnamon</button><button data-v="pepper">Black pepper</button><button data-v="tulsi">Tulsi</button><button data-v="masala">Chai masala</button><button data-v="mint">Mint</button><button data-v="lemongrass">Lemongrass</button><button data-v="saunf">Saunf</button><button data-v="none">Nothing</button>
+      </div>
+    </div></section>
+    <section data-ch="spice" class="step" data-scene="spiceShare"><div class="card">
+      <p data-t="spiceRes"></p>
+    </div></section>
+    <section data-ch="spice" class="step" data-scene="matrix"><div class="card">
+      <p>Ginger is the favourite, in <span class="hl">two out of three</span> pans. Ginger and cardamom together is the classic pair.</p>
+    </div></section>
+    <section data-ch="place" class="step" data-scene="map"><div class="card">
+      <p>But spices are geographical too.</p>
+      <p>Ginger leads everywhere. Delhi loves its cardamom and tulsi. Mumbai is the lemongrass city.</p>
+    </div></section>
+  </div>
+</section>
+<section class="interlude" data-ch="spice"><div class="il-inner">
+      <h2 class="il-h">How many spices go in</h2>
+      <p>Two in ten readers add no spice at all. The rest split almost evenly between one, two and three. Only 15 put in five or more.</p>
+      <figure class="il-fig" data-fig="spiceN"></figure>
+      <p class="il-note">Readers by the number of spices in their pan.</p>
+    </div></section>
+<section class="scrolly">
+  <div class="graphic"></div>
+  <div class="steps">
+    <section data-ch="brew" class="step" data-scene="brew"><div class="card">
+      <p>Finally, your tea is ready to strain. Most people let it brew for under 5 minutes. Just enough time to think through your day.</p>
+    </div></section>
+    <section data-ch="pour" class="step" data-scene="grid"><div class="card">
+      <p>Let’s pour it.</p>
+      <h2 class="q">What do you usually drink your chai in?</h2>
+      <div class="chips" data-k="vessel">
+        <button data-v="mug">Mug</button><button data-v="cup">Cup and saucer</button><button data-v="tumbler">Steel tumbler</button><button data-v="glass">Cutting glass</button>
+      </div>
+    </div></section>
+    <section data-ch="pour" class="step" data-scene="vessel"><div class="card">
+      <p data-t="vesselRes"></p>
+    </div></section>
+    <section data-ch="you" class="step" data-scene="arch"><div class="card">
+      <p>You know what? You’re <span class="hl" data-t="archName"></span>.</p>
+      <p data-t="archBlurb"></p>
+    </div></section>
+    <section data-ch="you" class="step step-last" data-scene="final"><div class="card">
+      <p>Share it with your friends and see what kind of chai person they are.</p>
+      <p class="match" data-t="match"></p>
+      <div class="share">
+        <button type="button" class="btn btn-main" id="shNative">Share my card</button>
+        <a class="btn" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" id="shX" target="_blank" rel="noopener">X</a>
+        <button type="button" class="btn" id="shCopy">Copy link</button>
+      </div>
+      <p>Want to add your recipe, or see what others wrote? Head over to the <a href="../chai/#make">chai maker</a>.</p>
+    </div></section>
+  </div>
+</section>
+</main>
+
+<footer class="foot site-foot">
+  <div class="sf-inner">
+  <p><span data-n="n"></span> readers of First Principles answered the survey between 25 October and 3 November 2026. It is not a representative sample of India; most live in Bengaluru, Mumbai or Delhi NCR.</p>
+  <p>Each cup’s colour is worked out from the reader’s answers: how much milk, which tea and how much of it, how long it brews and how many times it boils. Archetypes are simple rules, not a clustering model. Readers’ words on the cards are lightly trimmed. Map outline adapted from <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 2.5 India).</p>
+  <p>Designed and developed by Anuj Debnath. Survey and research by Rohin Dharmakumar.</p>
+  <p class="legal"><a href="https://the-ken.com/terms-and-conditions/" target="_blank" rel="noopener">Terms &amp; Conditions</a> · <a href="https://the-ken.com/privacy-policy/" target="_blank" rel="noopener">Privacy</a> · © 2026 Kenrise Media Private Limited</p>
+  <img src="assets/logo.png" alt="The Ken" class="logo">
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="scripts/illus.js"></script>
+<script src="scripts/art.js"></script>
+<script src="scripts/cards.js"></script>
+<script src="scripts/app.js"></script>
+<script src="scripts/foot-glasses.js"></script>
+</body>
+</html>

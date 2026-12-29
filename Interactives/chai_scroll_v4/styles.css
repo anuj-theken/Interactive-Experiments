@@ -1,0 +1,135 @@
+@font-face { font-family: 'Reckless'; src: url('assets/fonts/Reckless-Bold.woff2') format('woff2'); font-weight: bold; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Reckless'; src: url('assets/fonts/Reckless-BoldItalic.woff2') format('woff2'); font-weight: bold; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Reckless'; src: url('assets/fonts/Reckless-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Archivo Bold'; src: url('assets/fonts/Archivo-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('assets/fonts/Archivo-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('assets/fonts/Archivo-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+
+/* ---------- tokens ---------- */
+:root {
+  /* colour: ink on white. muted #6b6b6b is 5.3:1 on white, rule is decorative only */
+  --ink: #121212; --body: #333333; --muted: #6b6b6b; --line-strong: #8a8a8a; --rule: #dfdfdf; --paper: #ffffff;
+
+  /* type */
+  --font-display: 'Reckless', Georgia, serif;
+  --font-text: Georgia, 'Times New Roman', serif;
+  --font-ui: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-ui-bold: 'Archivo Bold', 'Archivo', Arial, sans-serif;
+  --text-caption: 14px;   /* floor for any reading text */
+  --text-ui: 15px;
+    --text-body: 19px;
+  --text-quote: 22px;
+  --text-h2: 26px;
+  --text-h1: clamp(36px, 6vw, 58px);
+  --leading-body: 1.6; --leading-ui: 1.35;
+
+  /* space */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --col: 600px; --gutter: 20px;
+  --section: var(--s8);
+
+  /* shape and touch */
+  --tap: 44px; --radius-pill: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-fast: 160ms; --dur: 380ms;
+}
+@media (max-width: 899px) { :root { --text-body: 17px; --text-quote: 20px; --section: var(--s7); } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); }
+body { color: var(--ink); font-family: var(--font-text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* bold is kept for numbers only */
+b { font-weight: bold; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- headline ---------- */
+.hero { max-width: 720px; margin: 0 auto; padding: var(--s8) var(--gutter) var(--s6); text-align: center; border-bottom: 1px solid var(--rule); }
+.kicker { font: 13px/1 var(--font-ui-bold); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font: bold var(--text-h1)/1.05 var(--font-display); letter-spacing: -.015em; margin-top: var(--s4); text-wrap: balance; }
+.dek { font: var(--text-body)/1.45 var(--font-text); color: var(--body); margin: var(--s4) auto 0; max-width: 560px; text-wrap: balance; }
+.byline { margin-top: var(--s5); font: var(--text-caption) var(--font-ui); color: var(--muted); }
+
+/* ---------- body copy ---------- */
+.prose { max-width: var(--col); margin: 0 auto; padding: var(--section) var(--gutter); text-align: center; }
+.prose p, .card p { font: var(--text-body)/var(--leading-body) var(--font-text); color: var(--body); text-wrap: pretty; }
+.prose > * + * { margin-top: var(--s5); }
+.prose h2 { font: bold var(--text-h2)/1.2 var(--font-display); color: var(--ink); padding-top: var(--s5); position: relative; }
+.prose > * + h2 { margin-top: var(--s7); }
+.prose h2 + p { margin-top: var(--s3); }
+.prose h2::before { content: ''; position: absolute; top: 0; left: 50%; width: 40px; margin-left: -20px; border-top: 1px solid var(--ink); }
+blockquote { font: italic var(--text-quote)/1.35 var(--font-text); color: var(--ink); max-width: 460px; margin-left: auto; margin-right: auto; }
+cite { display: block; margin-top: var(--s2); font: normal var(--text-caption)/1.4 var(--font-ui); color: var(--muted); }
+
+/* ---------- charts ---------- */
+.scrolly { position: relative; }
+.graphic { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; justify-content: center; align-items: center; z-index: 1; }
+.graphic figure { width: min(600px, 94vw, calc(100svh - 130px)); min-width: min(320px, 94vw); text-align: center; }
+[data-sec="net"] .graphic figure { width: min(600px, 94vw, calc(100svh - 220px)); }
+.fig-head { display: grid; gap: var(--s1); padding-bottom: var(--s2); border-bottom: 1px solid var(--rule); }
+.fig-head b { font: 800 var(--text-ui)/1.2 var(--font-ui-bold); }
+.fig-head span { font: var(--text-caption)/var(--leading-ui) var(--font-ui); color: var(--muted); }
+.stage { position: relative; width: 100%; aspect-ratio: 1 / 1; margin-top: var(--s2); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.tip { position: absolute; z-index: 3; pointer-events: none; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: var(--s2) var(--s3); font: var(--text-caption)/var(--leading-ui) var(--font-ui); white-space: nowrap; text-align: left; }
+.tip b { font-family: var(--font-ui-bold); font-weight: 800; }
+.tip i { color: var(--muted); }
+
+.net-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); margin-top: var(--s2); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), visibility 0s var(--dur); }
+.net-chips.show { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), visibility 0s; }
+.net-chips button { min-height: var(--tap); padding: 0 var(--s4); font: var(--text-caption)/1 var(--font-ui); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--body); transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast); }
+.net-chips button:hover { border-color: var(--ink); color: var(--ink); }
+.net-chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* text cards scroll up over the pinned chart */
+.steps { position: relative; z-index: 2; margin-top: -100svh; padding: 100svh var(--s4) 70svh; pointer-events: none; }
+.step { margin: 0 auto 85svh; max-width: 420px; }
+/* after the last card, the network stays pinned so readers can explore it */
+[data-sec="net"] .steps { padding-bottom: 120svh; }
+.step:last-child { margin-bottom: 0; }
+.card { pointer-events: auto; background: rgba(255, 255, 255, .97); border: 1px solid var(--rule); box-shadow: 0 4px 18px -6px rgba(0, 0, 0, .14); padding: var(--s5); text-align: center; }
+.card blockquote { margin: 0 auto; }
+
+/* ---------- your card ---------- */
+.you { max-width: var(--col); margin: 0 auto; padding: 0 var(--s4) var(--s8); display: flex; flex-direction: column; align-items: center; }
+.you-card { width: min(100%, 420px); border: 1.5px solid var(--ink); background: var(--paper); padding: var(--s5) var(--s5) var(--s4); text-align: center; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .35); }
+.you-sub { font: italic var(--text-ui)/1.4 var(--font-text); color: var(--body); margin-top: var(--s1); text-wrap: balance; }
+.you-card h3 { font: bold 30px/1.1 var(--font-display); text-wrap: balance; }
+.you-stage { margin-top: var(--s2); }
+.you-lines { display: grid; gap: var(--s1); font: var(--text-ui)/1.45 var(--font-text); color: var(--body); border-top: 1px solid var(--rule); padding-top: var(--s3); }
+.you-end { font: italic 16px var(--font-text); margin-top: var(--s3); color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); margin-top: var(--s5); max-width: 560px; }
+.chip { display: grid; align-content: center; min-height: var(--tap); padding: var(--s1) var(--s4); border: 1px solid var(--ink); border-radius: var(--radius-pill); text-align: center; line-height: 1.15; transition: background var(--dur-fast), color var(--dur-fast); }
+.chip b { font: 800 var(--text-ui) var(--font-ui-bold); }
+.chip small { font: 13px var(--font-ui); color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--ink); }
+.chip[aria-pressed="true"] b, .chip[aria-pressed="true"] small { color: var(--paper); }
+.actions { display: flex; gap: var(--s3); margin-top: var(--s5); justify-content: center; }
+.btn { min-height: var(--tap); font: 800 var(--text-ui)/1 var(--font-ui-bold); padding: 0 var(--s5); border: 1px solid var(--ink); border-radius: var(--radius-pill); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 899px) {
+  .graphic figure { width: min(94vw, calc(100svh - 140px)); }
+  [data-sec="net"] .graphic figure { width: min(94vw, calc(100svh - 200px)); }
+  .card { padding: var(--s4) var(--s5); }
+  /* one swipeable row of spices, so the chart keeps its room */
+  .net-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--s1) var(--s1); scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 24px), transparent); }
+  .net-chips::-webkit-scrollbar { display: none; }
+  .net-chips button { flex: none; scroll-snap-align: start; }
+  .you-card { position: sticky; top: var(--s2); z-index: 3; padding: var(--s4); }
+  .you-card h3 { font-size: 23px; }
+  .you-stage { width: 70%; margin: var(--s1) auto 0; }
+  .you-lines { font-size: var(--text-caption); }
+  .chip small { display: none; }
+}
+
+/* mouse users get a tighter row; touch keeps the full 44px target */
+@media (pointer: fine) and (min-width: 900px) { .net-chips button { min-height: 32px; padding: 0 var(--s3); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .net-chips, .net-chips.show { transition: none; transform: none; }
+}
+
+.notes { max-width: var(--col); margin: 0 auto; padding: var(--s5) var(--gutter) var(--s8); border-top: 1px solid var(--rule); font: var(--text-caption)/1.55 var(--font-ui); color: var(--muted); text-align: center; }

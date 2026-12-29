@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.0018 0.075" numOctaves="4" seed="4" stitchTiles="stitch"/>
+<feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.22  0 0 0 0 0.11  1.6 0 0 0 -0.62"/>
+</filter>
+<filter id="fine" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.004 0.6" numOctaves="2" seed="9" stitchTiles="stitch"/>
+<feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.18  0 0 0 0 0.08  1.3 0 0 0 -0.55"/>
+</filter>
+<filter id="pore" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" stitchTiles="stitch"/>
+<feColorMatrix values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.07  0 0 0 -1.4 0.82"/>
+</filter>
+</defs>
+<rect y="0" width="1600" height="130" fill="#C9A377"/><rect y="130" width="1600" height="130" fill="#D2AE84"/><rect y="260" width="1600" height="110" fill="#C9A377"/><rect y="370" width="1600" height="104" fill="#CFAA7E"/><rect y="474" width="1600" height="110" fill="#D2AE84"/><rect y="584" width="1600" height="98" fill="#C9A377"/><rect y="682" width="1600" height="104" fill="#D7B48A"/><rect y="786" width="1600" height="130" fill="#DDBB92"/><rect y="916" width="1600" height="104" fill="#D7B48A"/><rect y="1020" width="1600" height="110" fill="#DAB78D"/><rect y="1130" width="1600" height="70" fill="#D7B48A"/>
+<rect width="1600" height="1200" filter="url(#grain)" opacity=".55"/>
+<rect width="1600" height="1200" filter="url(#fine)" opacity=".35"/>
+<rect width="1600" height="1200" filter="url(#pore)" opacity=".18"/>
+<rect y="130" width="1600" height="1.4" fill="#7a5532" opacity=".28"/><rect y="131.4" width="1600" height="1" fill="#fff" opacity=".12"/><rect y="260" width="1600" height="1.4" fill="#7a5532" opacity=".28"/><rect y="261.4" width="1600" height="1" fill="#fff" opacity=".12"/><rect y="370" width="1600" height="1.4" fill="#7a5532" opacity=".28"/><rect y="371.4" width="1600" height="1" fill="#fff" opacity=".12"/><rect y="474" width="1600" height="1.4" fill="#7a5532" opacity=".28"/><rect y="475.4" width="1600" height="1" fill="#fff" opacity=".12"/><rect y="584" width="1600" height="1.4" fill="#7a5532" opacity=".28"/><rect y="585.4" width="1600" height="1" fill="#fff" opacity=".12"/><rect y="682" width="1600" height="1.4" fill="#7a5532" opacity=".28"/><rect y="683.4" width="1600" height="1" fill="#fff" opacity=".12"/><rect y="786" width="1600" height="1.4" fill="#7a5532" opacity=".28"/><rect y="787.4" width="1600" height="1" fill="#fff" opacity=".12"/><rect y="916" width="1600" height="1.4" fill="#7a5532" opacity=".28"/><rect y="917.4" width="1600" height="1" fill="#fff" opacity=".12"/><rect y="1020" width="1600" height="1.4" fill="#7a5532" opacity=".28"/><rect y="1021.4" width="1600" height="1" fill="#fff" opacity=".12"/><rect y="1130" width="1600" height="1.4" fill="#7a5532" opacity=".28"/><rect y="1131.4" width="1600" height="1" fill="#fff" opacity=".12"/><rect x="911" y="0" width="1.4" height="130" fill="#7a5532" opacity=".22"/><rect x="130" y="474" width="1.4" height="110" fill="#7a5532" opacity=".22"/><rect x="173" y="682" width="1.4" height="104" fill="#7a5532" opacity=".22"/><rect x="595" y="786" width="1.4" height="130" fill="#7a5532" opacity=".22"/><rect x="1050" y="916" width="1.4" height="104" fill="#7a5532" opacity=".22"/><rect x="1310" y="1020" width="1.4" height="110" fill="#7a5532" opacity=".22"/>
+</svg>

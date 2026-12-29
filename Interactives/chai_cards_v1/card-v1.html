@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chai Recipe Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f4eee4; --surface-1: #fbf7f0; --rule: #e2d8c8; --grid: #ece3d5;
+  --text-primary: #2a211a; --text-secondary: #75685b; --accent-bg: #efe4d2;
+  --milk: #257de0; --tea: #e0621f; --spice: #00a383; --sweet: #2a211a; --heat: #75685b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-0: #15110e; --surface-1: #1d1814; --rule: #3a3029; --grid: #2c241f;
+    --text-primary: #f1e8dc; --text-secondary: #a6988a; --accent-bg: #2a221c;
+    --milk: #338ced; --tea: #e76624; --spice: #00a888; --sweet: #f1e8dc; --heat: #a6988a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #15110e; --surface-1: #1d1814; --rule: #3a3029; --grid: #2c241f;
+  --text-primary: #f1e8dc; --text-secondary: #a6988a; --accent-bg: #2a221c;
+  --milk: #338ced; --tea: #e76624; --spice: #00a888; --sweet: #f1e8dc; --heat: #a6988a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 15px/1.55 Inter, system-ui, sans-serif; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 56px; }
+
+/* picker (outside the card) */
+.picker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.picker select, .picker button { font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+.picker select { flex: 1 1 220px; min-width: 0; }
+.picker .preset { background: var(--accent-bg); border-color: transparent; }
+.picker .theme { margin-left: auto; }
+@media (max-width: 560px) { .picker select { flex-basis: 100%; } }
+
+/* the card */
+.card { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(60, 35, 10, .08); }
+.head { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 16px; align-items: center; padding: 22px 22px 14px; position: relative; }
+.head .vessel { width: 92px; height: 92px; grid-row: span 2; position: relative; }
+.head .vessel img { width: 100%; height: 100%; object-fit: contain; position: relative; }
+.head .vessel .pour { position: absolute; left: 22%; right: 22%; bottom: 14%; height: 46%; border-radius: 4px 4px 12px 12px; opacity: .9; }
+.kicker { font: 600 11px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); }
+.name { font: 700 clamp(28px, 7vw, 40px)/1.05 Fraunces, Georgia, serif; margin: 4px 0 0; display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.name [contenteditable] { outline: none; border-bottom: 2px dashed transparent; min-width: 1ch; overflow-wrap: anywhere; cursor: text; }
+.name [contenteditable]:hover, .name [contenteditable]:focus { border-bottom-color: var(--rule); }
+.name .pen { font-size: 15px; color: var(--text-secondary); cursor: pointer; border: 0; background: none; padding: 2px; }
+.who { color: var(--text-secondary); font-size: 13px; }
+
+/* spice strip */
+.strip { padding: 4px 22px 16px; }
+.strip h3, .recipe h3, .journey h3 { font: 600 11px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+.strip h3::after, .journey h3::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+.spices { display: flex; flex-wrap: wrap; gap: 6px 4px; }
+.spice { width: 84px; text-align: center; font-size: 12.5px; line-height: 1.25; }
+.spice .ill { width: 64px; height: 64px; margin: 0 auto 4px; border-radius: 50%; background: var(--accent-bg); display: grid; place-items: center; }
+.spice .ill img { width: 50px; height: 50px; object-fit: contain; }
+.spice b { display: block; font-weight: 600; }
+.spice span { color: var(--text-secondary); font-size: 11.5px; }
+.spice .when { display: block; overflow-wrap: anywhere; margin-top: 2px; font-size: 10.5px; color: var(--spice); font-weight: 600; }
+.base { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.base span { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; background: var(--accent-bg); border-radius: 999px; padding: 3px 10px 3px 4px; }
+.base img { width: 22px; height: 22px; object-fit: contain; }
+.nospice { color: var(--text-secondary); font-style: italic; font-size: 14px; }
+
+/* paragraph */
+.recipe { padding: 16px 22px 18px; background: var(--accent-bg); }
+.recipe .bar { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
+.recipe h3 { margin: 0; }
+.langs { display: inline-flex; background: var(--surface-1); border: 1px solid var(--rule); border-radius: 999px; padding: 2px; }
+.langs button { font: 500 13px/1 Inter, 'Noto Sans Devanagari', 'Noto Sans Tamil', sans-serif; border: 0; background: none; color: var(--text-secondary); padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+.para { margin: 0; font: italic 500 17px/1.6 Fraunces, Georgia, serif; }
+.para:lang(hi) { font: 400 16.5px/1.85 'Noto Sans Devanagari', sans-serif; }
+.para:lang(ta) { font: 400 15.5px/1.9 'Noto Sans Tamil', sans-serif; }
+.para .ing { font-style: normal; font-weight: 600; }
+/* Indic scripts: no tracking or caps on the small labels, it breaks conjuncts */
+html:lang(hi) .kicker, html:lang(hi) h3, html:lang(ta) .kicker, html:lang(ta) h3 { letter-spacing: 0; text-transform: none; font-size: 12.5px; }
+html:lang(hi) .kicker, html:lang(hi) h3, html:lang(hi) .spice { font-family: 'Noto Sans Devanagari', Inter, sans-serif; }
+html:lang(ta) .kicker, html:lang(ta) h3, html:lang(ta) .spice { font-family: 'Noto Sans Tamil', Inter, sans-serif; }
+html:lang(hi) .spice .when, html:lang(ta) .spice .when { font-style: normal; }
+.para .ing.k-spice { color: var(--spice); }
+.para .ing.k-tea { color: var(--tea); }
+.para .ing.k-milk, .para .ing.k-water { color: var(--milk); }
+.recipe .tools { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+.recipe .tools button { font: inherit; font-size: 12.5px; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--rule); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+.recipe .tools button:disabled { opacity: .6; cursor: progress; }
+.recipe .note { font-size: 11.5px; color: var(--text-secondary); }
+
+/* line graph */
+.journey { padding: 16px 12px 8px 22px; }
+.journey h3 { margin-right: 10px; }
+#chart { width: 100%; height: 340px; }
+.foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 22px 16px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--text-secondary); }
+.foot code { font: 11.5px/1.5 ui-monospace, Menlo, monospace; color: var(--text-primary); overflow-wrap: anywhere; }
+.about { color: var(--text-secondary); font-size: 12.5px; margin-top: 18px; }
+@media (max-width: 480px) {
+  .head { grid-template-columns: 68px minmax(0, 1fr); padding: 18px 16px 10px; }
+  .head .vessel { width: 68px; height: 68px; }
+  .strip, .recipe, .foot { padding-left: 16px; padding-right: 16px; }
+  .journey { padding-left: 12px; }
+  .spice { width: 74px; }
+  #chart { height: 320px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="picker">
+    <select id="pick" aria-label="Choose a recipe"></select>
+    <button id="prev" aria-label="Previous recipe">←</button>
+    <button id="next" aria-label="Next recipe">→</button>
+    <button id="rand">Surprise me</button>
+    <button class="preset" data-id="khi044lm">The standard</button>
+    <button class="preset" data-id="vnskyu1t">The tapri</button>
+    <button class="preset" data-id="j0mha9ox">The obsessive</button>
+    <button class="theme" id="theme" aria-label="Toggle dark mode">◐</button>
+  </div>
+
+  <article class="card" id="card">
+    <header class="head">
+      <div class="vessel" id="vessel"></div>
+      <div>
+        <div class="kicker" id="kicker">A reader’s chai</div>
+        <h1 class="name"><span id="name" contenteditable="true" spellcheck="false" aria-label="Tea name, editable"></span><button class="pen" id="pen" aria-label="Edit name">✎</button></h1>
+      </div>
+      <div class="who" id="who"></div>
+    </header>
+
+    <section class="strip">
+      <h3>What goes in</h3>
+      <div class="spices" id="spices"></div>
+      <div class="base" id="base"></div>
+    </section>
+
+    <section class="recipe">
+      <div class="bar">
+        <h3 id="howto">How it’s made</h3>
+        <div class="langs" role="group" aria-label="Language">
+          <button data-lang="en" aria-pressed="true">English</button>
+          <button data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+          <button data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+        </div>
+      </div>
+      <p class="para" id="para" lang="en"></p>
+      <div class="tools"><button id="copy">Copy recipe</button><button id="save">Save as image</button><span class="note" id="note"></span></div>
+    </section>
+
+    <section class="journey">
+      <h3 id="journeyH">The pot’s journey</h3>
+      <div id="chart" role="img" aria-label="Temperature of the pot over time, with each ingredient marked where it goes in"></div>
+    </section>
+
+    <footer class="foot"><code id="formula"></code><span>First Principles chai survey · 2026</span></footer>
+  </article>
+
+  <p class="about">The recipe text is written from the reader’s answers using fixed sentence templates, not an AI model. The Hindi and Tamil versions follow the same templates and should be checked by a native speaker before publishing. Minutes on the graph are schematic: the order of steps, number of boils and brew time come from the reader, but the clock does not. Your edited name stays in this browser only.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="data/chai.js"></script>
+<script src="data/illus.js"></script>
+<script src="card-v1.js"></script>
+</body>
+</html>

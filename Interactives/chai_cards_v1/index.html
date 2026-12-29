@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chai Recipe Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f4eee4;      /* page */
+  --surface-1: #fbf7f0;      /* card / chart surface */
+  --rule: #e2d8c8;
+  --grid: #ece3d5;
+  --text-primary: #2a211a;
+  --text-secondary: #75685b;
+  --milk: #257de0;           /* categorical 1 — milk & water */
+  --tea: #e0621f;            /* categorical 2 — tea */
+  --spice: #00a383;          /* categorical 3 — spices */
+  --sweet: #2a211a;          /* sweetener: neutral ink + square symbol, never a 4th hue */
+  --heat: #75685b;
+  --accent-bg: #efe4d2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-0: #15110e; --surface-1: #1d1814; --rule: #3a3029; --grid: #2c241f;
+    --text-primary: #f1e8dc; --text-secondary: #a6988a;
+    --milk: #338ced; --tea: #e76624; --spice: #00a888; --sweet: #f1e8dc; --heat: #a6988a; --accent-bg: #2a221c;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #15110e; --surface-1: #1d1814; --rule: #3a3029; --grid: #2c241f;
+  --text-primary: #f1e8dc; --text-secondary: #a6988a;
+  --milk: #338ced; --tea: #e76624; --spice: #00a888; --sweet: #f1e8dc; --heat: #a6988a; --accent-bg: #2a221c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 15px/1.5 Inter, system-ui, sans-serif; }
+.wrap { min-width: 0; max-width: 1240px; margin: 0 auto; padding: 28px 16px 64px; }
+h1 { font: 700 clamp(28px, 5vw, 44px)/1.05 Fraunces, Georgia, serif; margin: 0 0 6px; letter-spacing: -0.01em; }
+.dek { color: var(--text-secondary); max-width: 62ch; margin: 0 0 22px; }
+
+/* picker */
+.picker { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--surface-0) 92%, transparent); backdrop-filter: blur(6px);
+  padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
+.picker select, .picker button { font: inherit; font-size: 14px; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 10px; }
+.picker select { min-width: 0; flex: 1 1 240px; max-width: 420px; }
+.picker button { cursor: pointer; }
+.picker button:hover { border-color: var(--text-secondary); }
+.picker .presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.picker .presets button { background: var(--accent-bg); border-color: transparent; }
+.picker .theme { margin-left: auto; }
+@media (max-width: 600px) { .picker select { flex-basis: 100%; max-width: none; } }
+
+/* recipe header */
+.recipe > * { min-width: 0; }
+.recipe { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 24px; background: var(--surface-1); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
+.recipe .who { font: 600 22px/1.2 Fraunces, Georgia, serif; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.recipe .swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--surface-1); box-shadow: 0 0 0 1px var(--rule); flex: none; }
+.recipe .meta { color: var(--text-secondary); font-size: 13px; }
+.recipe code { font: 12.5px/1.6 "JetBrains Mono", ui-monospace, monospace; display: block; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-primary); }
+.recipe .formula { background: var(--accent-bg); border-radius: 8px; padding: 8px 10px; }
+.recipe blockquote { margin: 4px 0 0; padding-left: 12px; border-left: 3px solid var(--rule); color: var(--text-secondary); font-style: italic; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.legend i.sq { border-radius: 2px; }
+
+/* gallery */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.card { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 14px 10px; display: flex; flex-direction: column; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card h2 { font: 600 17px/1.25 Fraunces, Georgia, serif; margin: 0; display: flex; gap: 8px; align-items: baseline; }
+.card h2 b { font: 500 11px/1 "JetBrains Mono", monospace; color: var(--text-secondary); letter-spacing: .06em; }
+.card p { margin: 4px 0 6px; font-size: 13px; color: var(--text-secondary); }
+.chart { width: 100%; height: 330px; }
+.card.wide .chart { height: 360px; }
+.rel { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.rel button { font: inherit; font-size: 12.5px; color: var(--text-primary); background: var(--accent-bg); border: 0; border-radius: 999px; padding: 5px 10px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.rel button i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1px var(--rule); }
+.foot { color: var(--text-secondary); font-size: 12.5px; margin-top: 28px; max-width: 70ch; }
+@media (min-width: 820px) { .recipe { grid-template-columns: 1.1fr 1fr; } .recipe .wide { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>One cup, eight ways</h1>
+  <p class="dek">Pick any of the 194 recipes readers sent in. Each card draws the same recipe a different way: as a heating process, a timeline, a saucer clock, a fingerprint, a cup and a family tree. Compare the cards to see which form tells the recipe best.</p>
+
+  <div class="picker">
+    <select id="pick" aria-label="Choose a recipe"></select>
+    <button id="prev" aria-label="Previous recipe">←</button>
+    <button id="next" aria-label="Next recipe">→</button>
+    <button id="rand">Surprise me</button>
+    <div class="presets">
+      <button data-id="khi044lm">The standard</button>
+      <button data-id="vnskyu1t">The tapri</button>
+      <button data-id="j0mha9ox">The obsessive</button>
+    </div>
+    <button class="theme" id="theme" aria-label="Toggle dark mode">◐</button>
+  </div>
+
+  <section class="recipe" id="recipe" aria-live="polite"></section>
+
+  <div class="grid">
+    <article class="card wide"><h2><b>01</b>The pot's journey</h2><p>The temperature of the pot over a typical brew. Every ingredient drops in where it enters, and each boil after the milk is a peak.</p><div class="chart" id="c-heat"></div></article>
+    <article class="card"><h2><b>02</b>Time in the pot</h2><p>Each bar runs from when an ingredient goes in to when the tea is poured. Long bars get boiled the longest.</p><div class="chart" id="c-lanes"></div></article>
+    <article class="card"><h2><b>03</b>The saucer clock</h2><p>Read it clockwise from the top: what goes in at each of the five stages. The centre is the computed colour of the cup.</p><div class="chart" id="c-clock"></div></article>
+    <article class="card"><h2><b>04</b>The cup</h2><p>The result. Liquid colour comes from the answers, froth and steam from the boils, sugar cubes from the sweetener and tags from the spices.</p><div class="chart" id="c-cup"></div></article>
+    <article class="card"><h2><b>05</b>Flavour fingerprint</h2><p>Six dials, each scaled 0 to 1, compared with the median of all 194 cups (grey).</p><div class="chart" id="c-radar"></div></article>
+    <article class="card"><h2><b>06</b>Flow into the cup</h2><p>Ingredients flow into the stage where they enter, and every stage flows into the cup.</p><div class="chart" id="c-sankey"></div></article>
+    <article class="card"><h2><b>07</b>The larder</h2><p>Everything in this cup, grouped by kind. The outer ring shows how each spice is prepared: crushed, grated, whole.</p><div class="chart" id="c-sun"></div></article>
+    <article class="card wide"><h2><b>08</b>Its relatives</h2><p>All 194 cups, arranged by milkiness (across) and intensity (up), and filled with their own colour. Lines join this cup to its five closest recipes. Click any cup to jump to it.</p><div class="chart" id="c-rel"></div><div class="rel" id="rel-list"></div></article>
+  </div>
+
+  <p class="foot">Data: 194 responses to the First Principles chai survey, 25 Oct to 3 Nov 2026. Timings in cards 01 and 02 are schematic. They keep the reader's stage order, boil count and brew time, but they are not measured minutes. Where a reader didn't say when a spice goes in, we used the time they gave for all their spices. Similarity combines the recipe's numbers (milk, strength, sugar, boils, brew time, stage order) with the overlap in spices.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="data/chai.js"></script>
+<script src="viz.js"></script>
+</body>
+</html>

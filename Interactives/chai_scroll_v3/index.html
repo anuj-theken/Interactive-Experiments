@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How does India make its chai?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage" class="stage" aria-live="polite">
+  <!-- far: blurred kitchen wall -->
+  <div id="bg" class="layer layer-bg"></div>
+  <!-- mid: people who come up behind the counter -->
+  <div id="mid" class="layer layer-mid"></div>
+  <!-- near: the counter -->
+  <div id="fg" class="layer layer-fg"></div>
+  <!-- the pan on its stove: stays with the reader -->
+  <div id="rig" class="rig"></div>
+  <!-- streams, splashes, flying spices -->
+  <svg id="fx" class="fx" aria-hidden="true"></svg>
+  <!-- question options float here -->
+  <div id="props" class="props"></div>
+
+  <!-- a soft wash so the words read cleanly over the wall -->
+  <div class="wash" aria-hidden="true"></div>
+  <div class="light" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- what to read: straight on the scene, no card -->
+  <section id="panel" class="panel">
+    <p class="cap-kicker" id="capKicker"></p>
+    <h1 class="cap-head" id="capHead"></h1>
+    <p class="cap-body" id="capBody"></p>
+    <div id="recipe" class="recipe"></div>
+  </section>
+
+  <!-- the only card: the chart -->
+  <figure id="viz" class="viz">
+    <figcaption class="viz-title" id="cardTitle"></figcaption>
+    <div class="viz-chart" id="chart"></div>
+    <p class="viz-note" id="cardNote"></p>
+  </figure>
+
+  <div class="bubbles" id="bubbles"></div>
+  <div id="pop" class="pop" role="dialog" aria-live="polite"></div>
+
+  <footer class="dock">
+    <p id="hint" class="hint"><span class="hint-ic" aria-hidden="true"></span><span class="hint-txt">Scroll to begin</span></p>
+  </footer>
+  <button id="prev" class="arrow arrow-prev" type="button" aria-label="Back">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20"/></svg>
+  </button>
+  <button id="next" class="arrow arrow-next" type="button" aria-label="Next">
+    <span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20"/></svg>
+  </button>
+  <div class="progress" id="progress"><i id="progressFill"></i></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="data/chai.js"></script>
+<script src="scripts/data.js"></script>
+<script src="scripts/scene.js"></script>
+<script src="scripts/charts.js"></script>
+<script src="scripts/crowd.js"></script>
+<script src="scripts/story.js"></script>
+</body>
+</html>

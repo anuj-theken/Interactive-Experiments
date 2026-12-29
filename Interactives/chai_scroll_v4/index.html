@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Does your chai have enough spices?</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!--
+  Three kinds of text, used the same way everywhere:
+  1. normal text: <p>
+  2. data: <b> around numbers only
+  3. quotes: <blockquote> with a <cite>
+-->
+
+<header class="hero">
+  <p class="kicker">The Chai Survey</p>
+  <h1>Does Your Chai Have Enough Spices?</h1>
+  <p class="dek">We asked 194 people what goes into their cup. Their answers pour through a strainer.</p>
+  <p class="byline">Dec. 29, 2026</p>
+</header>
+
+<article>
+  <div class="prose">
+    <p>India is the land of many spices. They go into every cuisine we have, and they go into our chai.</p>
+    <p>But which spices make the perfect cup? We asked <b>194</b> people what goes into theirs, and tipped every answer into one strainer.</p>
+  </div>
+
+  <!-- 1 · the strainer -->
+  <section class="scrolly" data-sec="cup">
+    <div class="graphic">
+      <figure>
+        <figcaption class="fig-head"><b>What goes into the pot</b><span>Each cell is a spice, sized by how many people add it. Tap one for its count.</span></figcaption>
+        <div class="stage"><canvas id="cupCanvas" aria-label="Tea strainer split into cells, one per spice"></canvas><div class="tip" id="cupTip" hidden></div></div>
+      </figure>
+    </div>
+    <div class="steps">
+      <div class="step" data-scene="cup"><div class="card">
+        <p>Every answer is in this strainer. Each cell is a spice, and the bigger the cell, the more people add it.</p>
+      </div></div>
+      <div class="step" data-scene="ginger"><div class="card">
+        <p>It starts with adrak. Ginger goes into <b>68%</b> of the cups we asked about. For <b>30</b> people, it's the only spice they need.</p>
+      </div></div>
+      <div class="step" data-scene="ginger"><div class="card">
+        <p>It's what makes food <i>teekha</i> without a single chilli: sharp at first, then a slow warmth.</p>
+      </div></div>
+      <div class="step" data-scene="ginger"><div class="card">
+        <blockquote>“makes the ginger pop. believe me.”<cite>A woman in Bengaluru, who simmers hers with sugar until it candies a little</cite></blockquote>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <p>Adrak also has a temper. Raw ginger carries an enzyme that can clot milk, and boiling-point heat destroys it. That's a good reason to let it go in first.</p>
+    <p>Now take the spices out of the strainer and see which ones share a pot. The thicker the line between two circles, the more people use both.</p>
+  </div>
+
+  <!-- 2 · who travels with whom -->
+  <section class="scrolly" data-sec="net">
+    <div class="graphic">
+      <figure>
+        <figcaption class="fig-head"><b>Which spices share a pot</b><span>Line thickness shows how many people add both</span></figcaption>
+        <div class="stage"><canvas id="netCanvas" aria-label="Network of spices linked by how often they are used together"></canvas><div class="tip" id="netTip" hidden></div></div>
+        <div class="net-chips" id="netChips" aria-label="Highlight a spice"></div>
+      </figure>
+    </div>
+    <div class="steps">
+      <div class="step" data-scene="pair"><div class="card">
+        <p>Of the <b>132</b> people who add ginger, <b>74</b> add cardamom too. No other pair comes close.</p>
+      </div></div>
+      <div class="step" data-scene="pair"><div class="card">
+        <p>They're relatives. Cardamom belongs to the ginger family. If adrak is the kick, elaichi is the perfume.</p>
+      </div></div>
+      <div class="step" data-scene="pair"><div class="card">
+        <blockquote>“Cardamom goes only at the end after turning the fire off.”<cite>A woman in Bhopal</cite></blockquote>
+      </div></div>
+      <div class="step" data-scene="cinnamon"><div class="card">
+        <p>Dalchini makes a cup taste sweeter without sugar. Nobody uses it alone: <b>28</b> of its <b>30</b> fans add elaichi.</p>
+      </div></div>
+      <div class="step" data-scene="clove"><div class="card">
+        <p>Laung, a dried flower bud, never travels alone either. <b>34</b> of the <b>36</b> people who add it add elaichi too.</p>
+      </div></div>
+      <div class="step" data-scene="pepper"><div class="card">
+        <p>Kali mirch is the spice that catches the back of your throat. <b>26</b> of its <b>29</b> fans pair it with adrak.</p>
+      </div></div>
+      <div class="step" data-scene="tulsi"><div class="card">
+        <p>Tulsi comes from the courtyard, not the masala dabba. <b>24</b> of the <b>28</b> people who add it use adrak too.</p>
+      </div></div>
+      <div class="step" data-scene="rest"><div class="card">
+        <p>Then everyone goes their own way: pudina, lemongrass, saunf, nimbu, kesar, and <b>16</b> people who use a ready chai masala.</p>
+      </div></div>
+      <div class="step" data-scene="explore"><div class="card">
+        <p>Now tap any spice, on the chart or below it, to see who it travels with.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <p>Some answers went off the list completely. One person in Guwahati adds bay leaf. One in Delhi adds a “pinch of salt sometimes”.</p>
+    <p>And <b>40</b> people add nothing at all. That's one in five: no adrak, no elaichi, just tea.</p>
+    <p>So what is the perfect Indian chai? The people who add spices use <b>57</b> different combinations, and <b>31</b> of those belong to just one person.</p>
+    <blockquote>“Chai is just chai!!!”<cite>A man in Tamil Nadu</cite></blockquote>
+    <p>Pour the cup out by region and the answer barely changes. We kept the four places where at least <b>10</b> people answered.</p>
+  </div>
+
+  <!-- 3 · the map -->
+  <section class="scrolly" data-sec="map">
+    <div class="graphic">
+      <figure>
+        <figcaption class="fig-head"><b>Spices by region</b><span>Ring: everyone asked there. Hatched disc: the share who add the spice named</span></figcaption>
+        <div class="stage"><canvas id="mapCanvas" aria-label="Map of India with the most used spice in each region"></canvas></div>
+      </figure>
+    </div>
+    <div class="steps">
+      <div class="step" data-scene="top"><div class="card">
+        <p>In every region, the most-used spice is adrak. It goes into about <b>7 in 10</b> cups in Delhi, Maharashtra and Karnataka.</p>
+      </div></div>
+      <div class="step" data-scene="cardamom"><div class="card">
+        <p>Elaichi comes second almost everywhere. Delhi likes it most: it goes into <b>55%</b> of cups there, against <b>35%</b> in Maharashtra.</p>
+      </div></div>
+      <div class="step" data-scene="local"><div class="card">
+        <p>Set adrak and elaichi aside, and each place shows its own taste. Delhi reaches for tulsi. And <b>9</b> of the <b>11</b> people who add lemongrass live in Maharashtra.</p>
+      </div></div>
+      <div class="step" data-scene="none"><div class="card">
+        <p>The people who add nothing lean south. <b>1 in 4</b> people in Karnataka keep their chai plain, and so do <b>5</b> of the <b>11</b> in Tamil Nadu.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <p>Put it all together and the typical cup holds about <b>2</b> spices: adrak, and more often than not elaichi.</p>
+    <p>Only <b>1 in 6</b> people use four or more. One person, who splits their time between Mumbai and Bangalore, puts in <b>8</b>: adrak, elaichi, laung, dalchini, kali mirch, tulsi, pudina and a chai masala on top.</p>
+    <p>So does your chai have enough spices? By the numbers, enough is about two. The rest comes down to habit, the season, a cold coming on, and whatever is in the dabba.</p>
+  </div>
+
+  <div class="prose">
+    <h2>What spices do you put?</h2>
+    <p>Pick yours, and see where your cup lands.</p>
+  </div>
+
+  <section class="you" id="you">
+    <figure class="you-card">
+      <h3 id="youTitle">The Purist</h3>
+      <p class="you-sub" id="youSub">Just tea, no spices</p>
+      <div class="stage you-stage"><canvas id="youCanvas" aria-label="Your chai in a strainer"></canvas><div class="tip" id="youTip" hidden></div></div>
+      <div class="you-lines" id="youLines" aria-live="polite"></div>
+      <p class="you-end">Is it enough? If you like it, it is.</p>
+    </figure>
+    <div class="chips" id="chips" aria-label="Your spices"></div>
+    <div class="actions">
+      <button class="btn primary" id="shareBtn" type="button">Share my card</button>
+      <button class="btn" id="clearBtn" type="button">Start over</button>
+    </div>
+  </section>
+</article>
+
+<footer class="notes">
+  <p>About the data: 194 people answered our chai survey in November 2026. It's who chose to reply, not a representative sample of India. Spices written in under “Other” were counted where they were clear. Regions include only places with at least 10 answers, so read the regional picture as a hint, not a rule.</p>
+</footer>
+
+<script src="data/chai.js"></script>
+<script src="data/india.js"></script>
+<script src="scripts/bubbles.js"></script>
+<script src="scripts/viz.js"></script>
+<script src="scripts/story.js"></script>
+</body>
+</html>

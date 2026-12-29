@@ -619,7 +619,7 @@ S.sweetCup = cnt(r => r.sweet && r.sweet !== 'none' && r.st.sweet === 4); S.swee
 
   // What it's poured into: a bar made of the vessels themselves
   CH.vessels = {
-    label: 'each vessel drawn to the size of its crowd · filled with how much milk its drinkers use',
+    label: 'each vessel drawn to the size of its crowd · holding its drinkers’ most common shade',
     you: R => R.vessel ? `You drink from a <b>${L.vessel[R.vessel]}</b>, like <b>${S.vessel[R.vessel]}</b> readers.` : '',
     steps: [{ st: 'vessel', k: () => kfig(S.vessel.mug, 'drink from a mug'), h: () => `<b>${S.vessel.cup}</b> hold out for a cup and saucer, <b>${S.vessel.tumbler}</b> a steel tumbler and just <b>${S.vessel.glass}</b> a cutting glass.`,
       why: ['Drinks from a cup and saucer', 'Drinks from a glass or steel tumbler'],
@@ -630,7 +630,28 @@ S.sweetCup = cnt(r => r.sweet && r.sweet !== 'none' && r.st.sweet === 4); S.swee
       const MCOL = ['#3B1E0E', '#5E321A', '#8A4D27', '#B97B44', '#D9AE7E', '#F1DEC4'], MLAB = L.milk;
       const n = order.map(v => RS.filter(r => r.vessel === v).length), base = H - (small ? 64 : 74), maxH = base - (small ? 34 : 40);
       const slotW = (W - 20) / 4, fill = st === 'vmilk';
-      order.forEach((v, i) => {
+      // the hand-drawn vessels, each scaled to its crowd and holding that crowd's most common shade
+      const IL = window.ILLUS || {}, ART = { glass: [117, 180], cup: [180, 117], mug: [171, 180], tumbler: [96, 180] };
+      const TOP = { cup: [101, 108, 55, 5.6], mug: [122, 42, 51, 5.5], tumbler: [100, 39, 41, 4.2] };
+      if (order.every(v => IL['V_' + v])) order.forEach((v, i) => {
+        const g = RS.filter(r => r.vessel === v), cx = 10 + slotW * (i + .5), dim = st === 'vessel' && i > 0;
+        // one scale for all four drawings, times the square root of each crowd, so area tracks readers
+        const [aw, ah] = ART[v], S0 = Math.min(...order.map(u => Math.min(maxH / ART[u][1], slotW * .9 / ART[u][0])));
+        const sc = S0 * Math.max(.3, Math.sqrt(n[i] / Math.max(...n))), y0 = base - 210 * sc, X = u => cx + (u - 100) * sc, Y = u => base + (u - 210) * sc;
+        const hexes = {}; g.forEach(r => { const h = (r.shade || C.shade(r) || {}).hex; if (h) hexes[h] = (hexes[h] || 0) + 1; });
+        const col = Object.entries(hexes).sort((a, b) => b[1] - a[1]).map(e => e[0])[0] || '#C98A4B';
+        els.push({ type: 'image', id: 'vi' + i, silent: true, z: 2, style: { image: IL['V_' + v], x: X(0), y: Y(0), width: 200 * sc, height: 230 * sc, opacity: dim ? .4 : 1 }, transition: ['style'] });
+        if (v === 'glass') { const xl = y => 45 + (y - 35) * .145, xr = y => 154 - (y - 35) * .145;
+          els.push({ type: 'polygon', id: 'vc' + i, silent: true, z: 3, shape: { points: [[X(xl(58)), Y(58)], [X(xr(58)), Y(58)], [X(xr(196)), Y(196)], [X(xl(196)), Y(196)]] }, style: { fill: col, blend: 'multiply', opacity: dim ? .4 : 1 } }); }
+        else { const t = TOP[v]; els.push({ type: 'ellipse', id: 'vc' + i, silent: true, z: 3, shape: { cx: X(t[0]), cy: Y(t[1]), rx: t[2] * sc * .9, ry: Math.max(2, t[3] * sc * .8) }, style: { fill: col, opacity: dim ? .4 : 1 } }); }
+        const top = Y(v === 'cup' ? 93 : 30);
+        els.push(gText('vl' + i, cx, base + (small ? 16 : 20), L.vessel[v].replace('cup and saucer', 'cup & saucer'), { serif: true, fill: dim ? TXT : INK, size: small ? 11 : 15 }));
+        els.push(gText('vn' + i, cx, base + (small ? 32 : 40), String(n[i]), { bold: true, fill: i === 0 && st !== 'v0' ? RED : TXT, size: small ? 12 : 15 }));
+        const myV = meR().vessel === v && !NOYOU;
+        els.push({ type: 'text', id: 'vy' + i, silent: true, z: 6, x: cx, y: top - 8, style: { text: myV ? 'YOU' : '', fill: '#FBF2E4', backgroundColor: myV ? RED : 'transparent', padding: [4, 6, 2], borderRadius: 3, font: '700 11px Poppins, Arial', textAlign: 'center', textVerticalAlign: 'bottom' } });
+        if (myV) els.push({ type: 'rect', id: 'vyo' + i, silent: true, z: 1, shape: { x: X(100 - aw / 2) - 8, y: top - 6, width: aw * sc + 16, height: base - top + 10, r: 6 }, style: { fill: 'rgba(168,50,31,.08)', stroke: RED, lineWidth: 2, lineDash: [5, 4] } });
+      });
+      else order.forEach((v, i) => {
         const g = RS.filter(r => r.vessel === v), hgt = Math.max(46, maxH * Math.sqrt(n[i] / n[0])), cx = 10 + slotW * (i + .5);
         const tw = Math.min(slotW * .5, hgt * (v === 'glass' ? .78 : v === 'tumbler' ? .62 : v === 'cup' ? 1.15 : .82)), bw = tw * (v === 'glass' ? .74 : v === 'cup' ? .62 : v === 'tumbler' ? .86 : 1);
         const y0 = base - hgt, xAt = (y, side) => cx + side * (bw / 2 + (tw - bw) / 2 * (base - y) / hgt);
@@ -1819,7 +1840,7 @@ S.sweetCup = cnt(r => r.sweet && r.sweet !== 'none' && r.st.sweet === 4); S.swee
   const flames = b => b === 0 ? ICON('flameoff') : b === 4 ? ICON('simmer') : sv(Array.from({ length: b }, (_, i) => `<g transform="translate(${(48 - b * 17) / 2 + i * 17 - 4} 10) scale(.52)">${ICON.g('flame')}</g>`).join(''));
   const STAGE_IC = ['stage0', 'stage1', 'stage2', 'stage3', 'cup'];
   const cubes = n => sv(Array.from({ length: n }, (_, i) => `<g transform="translate(${(48 - n * 20) / 2 + i * 20 - 4} ${n > 1 ? 8 : 4}) scale(${n > 1 ? .6 : .8})">${ICON.g('sugar')}</g>`).join(''));
-  const SWEET_IC = { none: ICON('nosugar'), sugar1: cubes(1).replace('scale(.8)', 'scale(.55)').replace('translate(10', 'translate(15'), sugar2: cubes(1), sugar3: cubes(2), jaggery: ICON('jaggery'), honey: ICON('honey'), free: ICON('free') };
+  const SWEET_IC = { none: ICON('nosugar'), sugar1: window.ILLUS ? ICON('sugar').replace('x="0" y="0" width="48" height="48"', 'x="10" y="10" width="28" height="28"') : cubes(1), sugar2: window.ILLUS ? ICON('sugar2') : cubes(1), sugar3: window.ILLUS ? ICON('sugar3') : cubes(2), jaggery: ICON('jaggery'), honey: ICON('honey'), free: ICON('free') };
   const milkGlass = v => A.vessel({ milk: v, teas: ['ctc'], amt: ME.amt == null ? 2 : ME.amt, brew: ME.brew == null ? 2 : ME.brew, boils: ME.boils == null ? 2 : ME.boils, st: {}, extras: [], forms: {} }, { type: 'glass', still: true, emptyLabel: false });
 
   const tile = (f, v, pic, lab, on, n) => `<button type="button" class="mk-t" data-act="mk-opt" data-f="${f}" data-v="${v}" aria-pressed="${on}"><span class="mk-ti">${pic}</span><span class="mk-tl">${lab}</span>${n != null ? `<sup>${n}</sup>` : ''}</button>`;
@@ -1835,7 +1856,7 @@ S.sweetCup = cnt(r => r.sweet && r.sweet !== 'none' && r.st.sweet === 4); S.swee
     { id: 'brew', ic: 'clock', lab: 'Brew', body: () => sect('How long before you strain?', [0, 1, 2, 3, 4, 5].map(v => tile('brew', v, clockAt(v), L.brew[v], ME.brew === v, cnt(r => r.brew === v))).join('')) },
     { id: 'spice', ic: 'ginger', lab: 'Spices', body: () => sect('What else goes in? (pick any)', SPICE_SHELF.map(tog).join('')) },
     { id: 'table', ic: 'cup', lab: 'Table', body: () => sect('Sweetened with', SWEET_OPTS.map(s => tile('sweet', s, SWEET_IC[s], sweetLab(s), curSweet() === s, cnt(r => r.sweet === s))).join(''))
-      + sect('Drunk from', V_ORDER.map(v => tile('vessel', v, A.vessel({ ...meR(), vessel: v }, { type: v, still: true, emptyLabel: false }), L.vessel[v].replace('cup and saucer', 'cup & saucer'), ME.vessel === v, S.vessel[v])).join('')) }
+      + sect('Drunk from', V_ORDER.map(v => tile('vessel', v, (window.ILLUS ? ICON('v_' + v) : A.vessel({ ...meR(), vessel: v }, { type: v, still: true, emptyLabel: false })), L.vessel[v].replace('cup and saucer', 'cup & saucer'), ME.vessel === v, S.vessel[v])).join('')) }
   ];
   // Replace only the nodes whose markup changed, so untouched tiles never move or flicker.
   function patch(old, neu) {
@@ -1878,7 +1899,7 @@ S.sweetCup = cnt(r => r.sweet && r.sweet !== 'none' && r.st.sweet === 4); S.swee
     if (inStage('sugar') === t) sub += subQ('How much sugar?', ['sugar1', 'sugar2', 'sugar3'].map(v => chip('sweet', v, L.sweet[v], ME.sugarAmt === v, SWEET_IC[v])).join(''));
     if (t === 2 && ME.milkOn && inStage('milk') <= 2) sub += subQ('Once the milk is in, how many times does it rise?', [0, 1, 2, 3, 4].map(v => chip('boils', v, L.boils[v], ME.boils === v && !!ME.touched.boils, flames(v))).join(''));
     if (t === 3 && ME.teas.length) sub += subQ('How long is the leaf in before you strain it?', [0, 1, 2, 3, 4, 5].map(v => chip('brew', v, L.brew[v], ME.brew === v, clockAt(v))).join(''));
-    if (t === 4) sub += subQ('And what do you drink it from?', V_ORDER.map(v => chip('vessel', v, L.vessel[v].replace('cup and saucer', 'cup & saucer'), ME.vessel === v, A.vessel({ ...meR(), vessel: v }, { type: v, still: true, emptyLabel: false }))).join(''));
+    if (t === 4) sub += subQ('And what do you drink it from?', V_ORDER.map(v => chip('vessel', v, L.vessel[v].replace('cup and saucer', 'cup & saucer'), ME.vessel === v, (window.ILLUS ? ICON('v_' + v) : A.vessel({ ...meR(), vessel: v }, { type: v, still: true, emptyLabel: false })))).join(''));
     return row(t === 0 ? 'Water, milk and leaf' : t === 4 ? 'Milk' : 'Milk and leaf', it.base) + sub + row('Spices', it.spice) + row(t === 4 ? 'Sweetener' : 'Sweetener, if it cooks in', it.sweet);
   }
   const stageSay = t => { const here = ['water', 'milk', 'tea', ...SPICE_SHELF, ...SW_K].filter(k => inStage(k) === t).map(k => k === 'tea' ? 'the leaf' : LAB[k].toLowerCase());
@@ -1900,8 +1921,9 @@ S.sweetCup = cnt(r => r.sweet && r.sweet !== 'none' && r.st.sweet === 4); S.swee
     $('mkTabs').innerHTML = `<div class="wz-dots">${live.map(({ st, i }) => `<button type="button" class="wz-dot${i === mkStep ? ' now' : ''}${answered(st) && st.f !== 'end' && i !== mkStep ? ' ok' : ''}" data-act="mk-goto" data-i="${i}" aria-label="${st.q}">${ICON(st.ic)}</button>`).join('')}</div>`;
     const st = QSTEPS[mkStep], n = live.findIndex(x => x.i === mkStep) + 1, ok = answered(st);
     if (st.f === 'end') {
-      $('mkCtrl').innerHTML = `<div class="wz"><div class="wz-k">All done</div><h4 class="wz-q">${st.q}</h4><p class="wz-h">Give it a name, see the kitchens closest to yours, or pour it onto a card to share.</p>
-        <div class="wz-end"><button type="button" class="wz-next" data-act="pour">Pour my card ↗</button><button type="button" class="wz-back" data-act="mk-close">Back to the story</button></div>
+      $('mkCtrl').innerHTML = `<div class="wz wz-fin"><div class="wz-top"><div><div class="wz-k">All done</div><h4 class="wz-q">${st.q}</h4></div>
+        <div class="wz-end"><button type="button" class="wz-next" data-act="pour">Pour my card ↗</button><button type="button" class="wz-back" data-act="mk-close">Back to the story</button></div></div>
+        <div class="mk-cmp" id="mkCmp"></div>
         <button type="button" class="wz-prev" data-act="mk-goto" data-i="0">← Start again from the top</button></div>`;
       return;
     }
@@ -2030,20 +2052,58 @@ S.sweetCup = cnt(r => r.sweet && r.sweet !== 'none' && r.st.sweet === 4); S.swee
     const near = RS.filter(r => C.distance(R, r) < 1.6).length;
     return `${s ? `<span class="mk-now">${s}</span> ` : ''}${meEmpty() ? 'Your pan is empty: add what goes in, as it goes in.' : near ? `<b>${near}</b> kitchens make it almost like you.` : 'Keep adding, and the closest kitchens will show up here.'}`;
   }
+  // At the end: your timeline over the three closest kitchens' timelines, moment by moment, with what differs.
+  const DIFF_K = ['milk', 'tea', ...SPICE_SHELF, 'sugar', 'jaggery', 'honey'];
+  const hasK = (R, k) => k === 'milk' ? R.milk > 0 : k === 'tea' ? R.teas.length > 0 : SW_K.includes(k) ? (R.sweet || '').startsWith(k) : R.extras.includes(k);
+  const whenK = (R, k) => k === 'tea' ? R.st.tea : k === 'milk' ? R.st.milk : SW_K.includes(k) ? R.st.sweet : R.st[k];
+  const kName = k => k === 'tea' ? 'the leaf' : (L.spice && L.spice[k]) || (LAB[k] || k).toLowerCase();
+  function diffLine(me, r) {
+    const out = [];
+    DIFF_K.forEach(k => { const a = hasK(me, k), b = hasK(r, k);
+      if (b && !a) out.push(`adds ${kName(k)}`);
+      else if (a && !b) out.push(`no ${kName(k)}`);
+      else if (a && b && whenK(me, k) != null && whenK(r, k) != null && whenK(me, k) !== whenK(r, k)) out.push(`${kName(k)} at ${L.stage[whenK(r, k)]}`); });
+    if (me.milk > 0 && r.milk > 0 && me.boils != null && r.boils != null && me.boils !== r.boils) out.push(`boils ${L.boils[r.boils]}`);
+    return out.length ? 'Unlike you: ' + out.slice(0, 3).join(', ') + '.' : 'Same steps as yours.';
+  }
+  // what goes in at each of the five moments (the same rules as the recipe strip)
+  function momentsOf(R) {
+    const cols = [[], [], [], [], []], put = (k, st, key) => cols[st == null ? 2 : st].push({ k, key: key || k });
+    if (R.milk != null && R.milk < 5) cols[0].push({ k: 'water', key: 'water' });
+    if (R.milk > 0) put('milk', R.st.milk);
+    (R.teas.length ? R.teas : (R.amt != null ? ['leaf'] : [])).slice(0, 1).forEach(t => put(t === 'unsure' ? 'leaf' : t, R.st.tea, 'tea'));
+    if (R.sweet && R.sweet !== 'none') { const k = R.sweet.startsWith('sugar') ? 'sugar' : R.sweet; put(k, R.st.sweet, 'sweet'); }
+    R.extras.forEach(x => put(x, R.st[x]));
+    return { cols, nb: R.milk > 0 && R.boils ? (R.boils === 4 ? 3 : R.boils) : 0 };
+  }
   function mkCards() {
+    const box = $('mkCmp'); if (!box) { mkPrev = []; return; }
     // the walk is moment by moment, so count what's in the pan rather than questions answered
     const inPan = (ME.water ? 1 : 0) + (ME.milkOn ? 1 : 0) + (ME.teas.length ? 1 : 0) + ME.extras.length + (ME.sweet ? 1 : 0);
-    if (inPan < 2) { $('mkSay').innerHTML = 'Add a couple of things to your pan and the kitchens closest to yours will appear here.'; $('mkCards').innerHTML = ''; mkPrev = []; return; }
+    if (inPan < 2) { box.innerHTML = `<p class="mk-say">Add a couple of things to your pan and the kitchens closest to yours will appear here.</p>`; mkPrev = []; return; }
     const R = meR(), top = RS.map(r => ({ r, d: C.distance(R, r) })).sort((a, b) => a.d - b.d).slice(0, 3);
-    $('mkSay').innerHTML = mkSay(top);
-    $('mkCards').innerHTML = top.map(({ r, d }) => `<div class="mk-card" data-id="${r.id}"><div class="rel-top">${vesselFor(r, { type: r.vessel })}<div><div class="rel-n">“${esc(chaiName(r))}”</div><div class="rel-w">${whoLine(r)}</div></div><span class="mk-match">${Math.max(5, Math.round(100 * (1 - d / 7)))}%</span></div>
-      <div class="mk-cq">${quoteOf(r) ? `<q>${esc(trunc(quoteOf(r), 110))}</q>` : `<span>${esc(recipeLine(r))}</span>`}</div><button class="rc-make" type="button" data-act="make" data-id="${r.id}">Try theirs ↺</button></div>`).join('');
-    const fresh = [...$('mkCards').children].filter(el => !mkPrev.includes(el.dataset.id));
-    if (fresh.length && fresh.length < 3) gsap.from(fresh, { x: 18, autoAlpha: 0, duration: .4, stagger: .06, ease: 'power2.out' });
+    const near = RS.filter(r => C.distance(R, r) < 1.6).length;
+    // each chai as a card with the five moments stacked, so the rows line up across the cards
+    const mine = momentsOf(R), myAt = {}; mine.cols.forEach((c, st) => c.forEach(it => { myAt[it.key] = st; }));
+    const card = (X, o) => { const m = momentsOf(X);
+      const rows = L.stage.map((lab, st) => `<div class="cc-m"><span class="cc-l">${lab}</span><span class="cc-i">${m.cols[st].map(it => { const c = o.you ? '' : !(it.key in myAt) ? ' new' : myAt[it.key] !== st ? ' moved' : ''; return `<span class="si${c}" title="${esc(it.k)}">${ICON(it.k)}</span>`; }).join('')}${st === 2 && m.nb ? `<span class="st-f">${'<i></i>'.repeat(m.nb)}</span>` : ''}</span></div>`).join('');
+      return `<div class="cc${o.you ? ' you' : ''}"${o.id ? ` data-id="${o.id}"` : ''}><div class="cc-top">${vesselFor(X, { type: X.vessel || 'glass' })}<div class="cc-n"><div class="rel-n">${o.name}</div><div class="rel-w">${o.who}</div></div>${o.pct ? `<span class="cc-p">${o.pct}%<small>match</small></span>` : ''}</div>
+        <div class="cc-tl">${rows}</div>${o.you ? '<p class="cc-d">The one to beat.</p>' : `<p class="cc-d">${o.diff}</p><button class="rc-make" type="button" data-act="make" data-id="${o.id}">Try theirs ↺</button>`}</div>`; };
+    box.innerHTML = `<div class="cmp-h"><h3 class="mk-h">Kitchens closest to yours</h3><p class="mk-say">${near ? `<b>${near}</b> kitchens make it almost like you. The three closest:` : 'No kitchen makes it quite like you. The three closest:'} <span class="cc-key"><span class="si new"></span> not in yours <span class="si moved"></span> goes in at another moment</span></p></div>
+      <div class="cc-row">${card(R, { you: true, name: esc(ME.name ? '“' + ME.name + '”' : 'Yours'), who: 'your chai' })}${top.map(({ r, d }) => card(r, { id: r.id, name: `“${esc(chaiName(r))}”`, who: whoLine(r), pct: Math.max(5, Math.round(100 * (1 - d / 7))), diff: diffLine(R, r) })).join('')}</div>`;
+    const fresh = [...box.querySelectorAll('.cc[data-id]')].filter(el => !mkPrev.includes(el.dataset.id));
+    if (fresh.length) gsap.from(fresh, { y: 10, autoAlpha: 0, duration: .4, stagger: .07, ease: 'power2.out' });
     mkPrev = top.map(t => t.r.id);
   }
+  // Fit the step to the panel: shrink the tiles a little rather than scroll.
+  function mkFit() {
+    const c = $('mkCtrl'), b = c && c.querySelector('.wz-body, .mk-cmp'); if (!b) return;
+    let z = 1; b.style.zoom = 1;
+    while (c.scrollHeight > c.clientHeight + 1 && z > .56) { z -= .04; b.style.zoom = z.toFixed(2); }
+  }
+  addEventListener('resize', () => { if (mkOpen) mkFit(); });
   function mkRender() {
-    mkControls(); mkCup(); mkCards();
+    mkControls(); mkCup(); mkCards(); mkFit();
     const v = $('mkCup').querySelector('.vessel'); if (v) gsap.fromTo(v, { rotate: -2 }, { rotate: 0, duration: .6, ease: 'elastic.out(1, .4)', transformOrigin: '50% 100%' });
   }
   function openMaker(id) {
@@ -2229,7 +2289,7 @@ S.sweetCup = cnt(r => r.sweet && r.sweet !== 'none' && r.st.sweet === 4); S.swee
       mkNow = 4; mkLoaded = false; mkStep = 0; mkLast = null; mkPrev = []; $('mkFrom').textContent = 'Start with an empty glass'; mkRender(); toast('Empty glass. Start from the first question.'); gsap.fromTo('#mkCup .mk-art', { rotate: -6 }, { rotate: 0, duration: .7, ease: 'elastic.out(1, .4)' }); }
     else if (a === 'tl-at') { mkNow = +el.dataset.st; $('mkRange').value = mkNow; mkTime(); }
     else if (a === 'tl-pick') { setStage(el.dataset.k, mkNow); }
-    else if (a === 'mk-next' || a === 'mk-prev' || a === 'mk-goto') { mkStep = a === 'mk-next' ? nextStep(mkStep) : a === 'mk-prev' ? prevStep(mkStep) : +el.dataset.i; mkLast = null; mkControls(); mkCards();
+    else if (a === 'mk-next' || a === 'mk-prev' || a === 'mk-goto') { mkStep = a === 'mk-next' ? nextStep(mkStep) : a === 'mk-prev' ? prevStep(mkStep) : +el.dataset.i; mkLast = null; mkControls(); mkCards(); mkFit();
       gsap.fromTo('#mkCtrl .wz', { autoAlpha: 0, x: a === 'mk-prev' ? -24 : 24 }, { autoAlpha: 1, x: 0, duration: .35, ease: 'power2.out' }); }
     else if (a === 'mk-tab') { mkTab = el.dataset.tab; mkControls(); gsap.fromTo('#mkCtrl', { autoAlpha: 0 }, { autoAlpha: 1, duration: .3, ease: 'power1.out' }); }
     else if (a === 'mk-st') { const src = grab(el), t = QSTEPS[mkStep].stage, added = stageTog(k, t); mkLast = { f: 'stage', k: k === 'tea' || k === 'milk' || SW_K.includes(k) ? (SW_K.includes(k) ? 'sweet' : k) : k, v: t }; mkRender();

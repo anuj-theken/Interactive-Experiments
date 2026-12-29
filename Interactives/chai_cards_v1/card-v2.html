@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Chai Recipe Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600&family=Mukta+Malar:wght@400;600&family=Yatra+One&family=Arima:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Light only. One warm paper, one ink, and the cup's own colour (--cup, set per recipe) as the only accent. */
+:root {
+  color-scheme: light;
+  --page: #e9e1d3; --paper: #f7f2e8; --paper-2: #efe6d6; --ink: #2d2620; --ink-2: #6e6356; --line: #5b4f43;
+  --cup: #b07a45; --hl: rgba(176, 122, 69, .28); --stamp: #9a3f2a;
+  --hand: Kalam, 'Mukta', cursive; --body: Mukta, 'Mukta Malar', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 var(--body); }
+.wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 56px; }
+
+/* picker (outside the card, not in the saved image) */
+.picker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.picker select, .picker button { font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid #cbbfab; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.picker select { flex: 1 1 220px; min-width: 0; }
+.picker .preset { font-family: var(--hand); background: transparent; border-style: dashed; }
+@media (max-width: 560px) { .picker select { flex-basis: 100%; } }
+
+/* the card: paper, a double rule like a printed poster */
+.card { background-color: var(--paper); background-size: 360px 360px; padding: 7px; border-radius: 4px; box-shadow: 0 1px 0 #d6cab6, 0 14px 34px rgba(70, 45, 20, .12); }
+/* two rules drawn as real borders (html2canvas does not draw outlines) */
+.frame-o { border: 1px solid var(--line); padding: 3px; }
+.frame { border: 1.5px solid var(--line); }
+
+/* masthead */
+.mast { display: grid; grid-template-columns: 96px minmax(0, 1fr) 150px; align-items: stretch; border-bottom: 1px solid var(--line); }
+.mast > * { padding: 12px 14px; min-width: 0; }
+.mast .sealbox { display: grid; place-items: center; border-right: 1px solid var(--line); }
+.seal { width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--stamp); color: var(--stamp);
+  display: grid; place-items: center; align-content: center; text-align: center; line-height: 1; opacity: .88; box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--stamp); }
+.seal b { font: 400 24px/1 'Yatra One', var(--hand); display: block; }
+.seal small { font: 600 9.5px/1 var(--body); letter-spacing: .08em; display: block; margin-top: 1px; }
+.mast .title { text-align: center; }
+.kicker { font: 400 15px/1.1 var(--hand); color: var(--ink-2); }
+.name { font: 700 clamp(32px, 8vw, 54px)/1.02 var(--hand); margin: 4px 0 2px; display: flex; justify-content: center; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.name [contenteditable] { outline: none; border-bottom: 2px dashed transparent; min-width: 1ch; overflow-wrap: anywhere; cursor: text; }
+.name [contenteditable]:hover, .name [contenteditable]:focus { border-bottom-color: #b9ab95; }
+.name .pen { font: 400 18px/1 var(--hand); color: var(--ink-2); cursor: pointer; border: 0; background: none; padding: 2px; }
+.mast .side { border-left: 1px solid var(--line); font-size: 13px; line-height: 1.35; color: var(--ink-2); display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.mast .side b { font: 400 17px/1.1 var(--hand); color: var(--ink); }
+
+/* the five stages, like a printed nav row */
+.stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.stages div { padding: 7px 4px 6px; text-align: center; font: 400 14px/1.15 var(--hand); color: var(--ink); border-left: 1px solid var(--line); overflow-wrap: break-word; hyphens: auto; }
+.stages div:first-child { border-left: 0; }
+.stages div.off { color: #aa9f90; }
+.stages i { display: block; font: normal 600 11px/1.2 var(--body); color: var(--ink-2); letter-spacing: .1em; margin-top: 2px; min-height: 13px; }
+
+/* the hero: everything that goes in, arranged around the cup */
+.hero { position: relative; overflow: hidden; }
+.hero svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.brush { position: absolute; left: 50%; top: 50%; white-space: nowrap; pointer-events: none; line-height: 1; font-family: 'Yatra One', serif; }
+.brush:lang(ta) { font-family: Arima, serif; font-weight: 600; }
+.vessel { position: absolute; }
+.vessel svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.it { position: absolute; width: 0; height: 0; }
+.it .ic { position: absolute; transform-origin: 50% 50%; }
+.it .ic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.it .lb { position: absolute; width: 112px; text-align: center; line-height: 1.12; }
+.it .lb b { display: block; font: 400 16px/1.05 var(--hand); color: var(--ink); }
+.it .lb span { display: block; font-size: 12px; color: var(--ink-2); margin-top: 1px; }
+.it.base .lb b { font-size: 14px; }
+.baserow { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; padding: 0 14px 14px; }
+.baserow:empty { display: none; }
+.baserow span { display: inline-flex; align-items: center; gap: 4px; font: 400 15px/1.2 var(--hand); }
+.baserow img { width: 28px; height: 28px; object-fit: contain; }
+
+/* sections */
+.sec { padding: 14px 18px 16px; border-top: 1px solid var(--line); }
+.sec h3 { font: 700 19px/1.1 var(--hand); margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
+
+/* shade: this cup among all the cups */
+.shadebar { position: relative; height: 26px; border-radius: 3px; margin: 34px 0 6px; box-shadow: inset 0 0 0 1px rgba(45, 38, 32, .25); }
+.shadebar .mk { position: absolute; bottom: 100%; margin-bottom: -26px; transform: translateX(-50%); text-align: center; font: 700 14px/1 var(--hand); white-space: nowrap; }
+.shadebar .mk::after { content: ""; display: block; width: 2px; height: 38px; background: var(--ink); margin: 4px auto 0; }
+.shadebar .mk.l { transform: translateX(-8px); text-align: left; } .shadebar .mk.l::after { margin-left: 7px; }
+.shadebar .mk.r { transform: translateX(calc(-100% + 8px)); text-align: right; } .shadebar .mk.r::after { margin-right: 7px; }
+.shadeends { display: flex; justify-content: space-between; font: 400 13.5px var(--hand); color: var(--ink-2); }
+.shaderow { display: flex; align-items: center; gap: 8px 12px; margin-top: 8px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 3px 10px 3px 3px; background: var(--paper); }
+.chip i { width: 30px; height: 30px; display: block; background: var(--cup); }
+.chip code { font: 600 13px/1 ui-monospace, Menlo, monospace; }
+.shadenote { font-size: 14.5px; color: var(--ink-2); }
+
+/* recipe paragraph, in a dashed box */
+.recipe .box { border: 1.5px dashed var(--line); padding: 12px 16px 12px; }
+.recipe .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.recipe .bar h3 { margin: 0; }
+.langs { display: inline-flex; gap: 2px; }
+.langs button { font: 400 15px/1 var(--hand); border: 1px solid transparent; background: none; color: var(--ink-2); padding: 5px 9px; cursor: pointer; border-radius: 999px; }
+.langs button[lang="ta"] { font-family: 'Arima', 'Mukta Malar', sans-serif; font-size: 14px; }
+.langs button[aria-pressed="true"] { color: var(--ink); border-color: var(--line); }
+.para { margin: 0; font: 400 17.5px/1.65 var(--body); }
+.para:lang(ta) { font: 400 16px/1.85 'Mukta Malar', var(--body); }
+.para .ing { background: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 92%, transparent 92%); padding: 0 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.recipe .tools { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+.recipe .tools button { font: 400 15px/1.1 var(--hand); color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: 5px 12px; cursor: pointer; }
+.recipe .tools button:disabled { opacity: .6; cursor: progress; }
+.recipe .note { font-size: 13px; color: var(--ink-2); }
+/* Tamil: Kalam has no Tamil, so the hand-lettered bits switch to Arima */
+html:lang(ta) .kicker, html:lang(ta) .sec h3, html:lang(ta) .stages div, html:lang(ta) .it .lb b, html:lang(ta) .side b, html:lang(ta) .shadeends, html:lang(ta) .shadebar .mk, html:lang(ta) .baserow span { font-family: Arima, 'Mukta Malar', sans-serif; font-weight: 600; }
+html:lang(ta) .it .lb b { font-size: 13px; } html:lang(ta) .stages div { font-size: 12px; } html:lang(ta) .sec h3 { font-size: 16.5px; } html:lang(ta) .shadeends, html:lang(ta) .shadebar .mk { font-size: 12.5px; }
+html:lang(ta) .it .lb span, html:lang(ta) .side, html:lang(ta) .shadenote { font-family: 'Mukta Malar', sans-serif; }
+
+/* the line graph */
+.journey { padding-right: 8px; }
+#chart { width: 100%; height: 330px; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 6px 14px; flex-wrap: wrap; padding: 9px 18px 10px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
+.foot code { font: 12px/1.45 ui-monospace, Menlo, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.foot .hand { font: 400 14px var(--hand); }
+.about { color: var(--ink-2); font-size: 13.5px; margin-top: 18px; }
+.about a { color: inherit; }
+
+@media (max-width: 560px) {
+  .mast { grid-template-columns: 74px minmax(0, 1fr); }
+  .mast .side { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); flex-direction: row; flex-wrap: wrap; gap: 2px 12px; padding: 7px 12px; }
+  .mast > * { padding: 10px; }
+  .seal { width: 56px; height: 56px; } .seal b { font-size: 19px; } .seal small { font-size: 8.5px; }
+  .stages div { font-size: 12.5px; padding: 6px 2px; }
+  html:lang(ta) .stages div { font-size: 10.5px; }
+  .sec { padding: 12px 12px 14px; }
+  .recipe .box { padding: 10px 12px; }
+  .para { font-size: 16.5px; }
+  .it .lb { width: 92px; } .it .lb b { font-size: 14.5px; } .it .lb span { font-size: 11px; }
+  #chart { height: 310px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="picker">
+    <select id="pick" aria-label="Choose a recipe"></select>
+    <button id="prev" aria-label="Previous recipe">←</button>
+    <button id="next" aria-label="Next recipe">→</button>
+    <button id="rand">Surprise me</button>
+    <button class="preset" data-id="khi044lm">The standard</button>
+    <button class="preset" data-id="vnskyu1t">The tapri</button>
+    <button class="preset" data-id="j0mha9ox">The obsessive</button>
+  </div>
+
+  <article class="card" id="card">
+    <div class="frame-o"><div class="frame">
+      <header class="mast">
+        <div class="sealbox"><div class="seal" id="seal"></div></div>
+        <div class="title">
+          <div class="kicker" id="kicker">A reader’s chai</div>
+          <h1 class="name"><span id="name" contenteditable="true" spellcheck="false" aria-label="Tea name, editable"></span><button class="pen" id="pen" aria-label="Edit name">✎</button></h1>
+        </div>
+        <div class="side" id="side"></div>
+      </header>
+
+      <nav class="stages" id="stages" aria-label="Stages"></nav>
+
+      <section class="hero" id="hero" aria-label="Everything that goes into this cup, in order, clockwise from the top">
+        <div class="brush" id="brush" aria-hidden="true"></div>
+        <svg class="lines" id="lines" aria-hidden="true"></svg>
+        <div class="vessel" id="vessel"></div>
+        <div id="items"></div>
+      </section>
+      <div class="baserow" id="baserow"></div>
+
+      <section class="sec shade">
+        <h3 id="shadeH">The shade</h3>
+        <div class="shadebar" id="shadebar"></div>
+        <div class="shadeends"><span id="paler"></span><span id="darker"></span></div>
+        <div class="shaderow"><span class="chip"><i></i><code id="hex"></code></span><span class="shadenote" id="shadenote"></span></div>
+      </section>
+
+      <section class="sec recipe">
+        <div class="box">
+          <div class="bar">
+            <h3 id="howto">How it’s made</h3>
+            <div class="langs" role="group" aria-label="Language">
+              <button data-lang="en" aria-pressed="true">English</button>
+              <button data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+              <button data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+            </div>
+          </div>
+          <p class="para" id="para" lang="en"></p>
+          <div class="tools"><button id="copy">Copy recipe</button><button id="save">Save as image</button><span class="note" id="note"></span></div>
+        </div>
+      </section>
+
+      <section class="sec journey">
+        <h3 id="journeyH">The pot’s journey</h3>
+        <div id="chart" role="img" aria-label="Temperature of the pot over time, with each ingredient marked where it goes in"></div>
+      </section>
+
+      <footer class="foot"><code id="formula"></code><span class="hand">First Principles chai survey · 2026</span></footer>
+    </div></div>
+  </article>
+
+  <p class="about">Each card is drawn from its own recipe. The layout, tea stain, steam and brush lettering are generated from the reader’s answers, so no two cards look the same. The recipe text comes from fixed sentence templates, not an AI model. A native speaker should check the Hindi and Tamil before publishing. The cup colour and the minutes on the graph are approximate. An edited name is saved in this browser only. The earlier version is at <a href="card-v1.html">card-v1.html</a>.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="data/chai.js"></script>
+<script src="data/illus.js"></script>
+<script src="card-v2.js"></script>
+</body>
+</html>

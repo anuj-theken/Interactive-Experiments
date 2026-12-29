@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Chai Recipe Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* An editorial recipe poster: white paper, one ink, hairline rules, a big mono title.
+   No pictures; the only colour is the cup's own. */
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #151515; --ink-2: #6f6f6b; --hair: #d9d8d3; --tint: #f5f4f0;
+  --cup: #b07a45;
+  --display: 'Space Mono', 'Noto Sans Devanagari', 'Noto Sans Tamil', ui-monospace, monospace;
+  --mono: 'IBM Plex Mono', 'Noto Sans Devanagari', 'Noto Sans Tamil', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 13.5px/1.6 var(--mono); }
+button, select { font: inherit; color: inherit; }
+.page { height: 100vh; max-width: 1440px; margin: 0 auto; padding: 0 40px; display: flex; flex-direction: column; }
+
+/* the poster */
+.card { flex: 1 1 auto; min-height: 0; background: var(--paper); display: grid;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.05fr); }
+.card > * { min-width: 0; min-height: 0; }
+
+/* masthead */
+.mast { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ink); font-size: 12px; }
+.logo { border: 1px solid var(--ink); border-radius: 999px; padding: 2px 12px; font: 400 12px/1.4 var(--display); white-space: nowrap; }
+.issue { color: var(--ink-2); white-space: nowrap; }
+.nav { margin-left: auto; display: flex; align-items: center; gap: 2px; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+.nav select { background: transparent; border: 0; border-bottom: 1px solid var(--hair); padding: 2px; max-width: 260px; min-width: 0; font-size: 12px; }
+.nav button { background: none; border: 0; padding: 2px 8px; cursor: pointer; text-transform: uppercase; letter-spacing: .04em; font-size: 11.5px; }
+.nav button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* top half: title + intro | ingredients */
+.top { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 56px; padding: 28px 0 26px; border-bottom: 1px solid var(--ink); }
+.head { display: flex; flex-direction: column; min-height: 0; }
+.name { margin: 0; font: 400 clamp(40px, 8.4vh, 92px)/0.98 var(--display); letter-spacing: -0.035em; overflow-wrap: normal; }
+html:lang(hi) .name, html:lang(ta) .name { letter-spacing: -0.01em; }
+.name [contenteditable] { outline: none; cursor: text; }
+.name [contenteditable]:hover, .name [contenteditable]:focus { background: linear-gradient(transparent 88%, var(--hair) 88%); }
+.blurb { margin: auto 0 0; padding-top: 22px; max-width: 34em; }
+.blurb p { margin: 0; }
+.blurb .meta { color: var(--ink-2); margin-top: 8px; font-size: 12px; }
+
+.h { font: 700 15px/1.2 var(--display); margin: 0 0 14px; }
+.ings { min-height: 0; display: flex; flex-direction: column; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 0 20px; align-content: start; overflow: auto; scrollbar-width: thin; }
+.tile { position: relative; border-top: 1px solid var(--hair); padding: 9px 22px 11px 0; min-width: 0; }
+.tile b { display: block; font: 500 14px/1.3 var(--mono); }
+.tile small { display: block; color: var(--ink-2); font-size: 11.5px; line-height: 1.35; margin-top: 3px; }
+.tile sup { position: absolute; top: 9px; right: 0; font: 400 11px/1 var(--display); color: var(--ink-2); }
+.tile.sw { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center; }
+.tile.sw i { grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; background: var(--cup); }
+
+/* bottom half: figure | instructions */
+.bottom { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 56px; padding: 26px 0 22px; }
+figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+#chart { flex: 1 1 auto; min-height: 0; width: 100%; background: var(--tint); }
+figcaption { font-size: 11.5px; color: var(--ink-2); margin-top: 8px; }
+figcaption b { color: var(--ink); font-weight: 500; }
+.steps { min-height: 0; display: flex; flex-direction: column; }
+ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 36px; counter-reset: s; overflow: auto; scrollbar-width: thin; }
+ol li { counter-increment: s; position: relative; padding-left: 28px; margin-bottom: 12px; break-inside: avoid; line-height: 1.55; }
+ol li::before { content: counter(s) "."; position: absolute; left: 0; top: 0; font: 400 13px/1.55 var(--display); }
+.ing { font-weight: 500; box-shadow: inset 0 -0.42em 0 color-mix(in srgb, var(--cup) 28%, transparent); }
+
+/* footer: big links, like the reference */
+.foot { flex: none; display: flex; align-items: baseline; gap: 34px; padding: 14px 0 18px; border-top: 1px solid var(--ink); flex-wrap: wrap; }
+.foot .langs { display: flex; gap: 34px; }
+.foot .langs button, .foot .act { background: none; border: 0; padding: 0; cursor: pointer; font: 400 clamp(20px, 3vh, 28px)/1.2 var(--display); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; letter-spacing: -0.02em; }
+.foot .langs button[aria-pressed="true"] { text-decoration: none; background: var(--ink); color: var(--paper); padding: 0 8px; }
+.foot .tools { margin-left: auto; display: flex; gap: 22px; align-items: baseline; }
+.foot .act { font-size: 15px; }
+.foot .act:disabled { opacity: .5; cursor: progress; }
+.note { color: var(--ink-2); font-size: 12px; }
+
+@media (max-width: 980px), (max-height: 640px) {
+  .page { height: auto; padding: 0 18px; }
+  .card { display: block; }
+  .mast { flex-wrap: wrap; }
+  .nav { margin-left: 0; justify-content: flex-start; width: 100%; }
+  .top, .bottom { grid-template-columns: 1fr; gap: 28px; }
+  .tiles, ol { overflow: visible; }
+  #chart { flex: none; height: 280px; }
+  ol { columns: 1; }
+  .foot { gap: 18px; }
+  .foot .langs { gap: 18px; }
+  .foot .tools { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <article class="card" id="card">
+    <header class="mast">
+      <span class="logo">chai.cards</span>
+      <span class="issue" id="issue"></span>
+      <nav class="nav ctl">
+        <select id="pick" aria-label="Choose a recipe"></select>
+        <button id="prev" aria-label="Previous recipe">←</button>
+        <button id="next" aria-label="Next recipe">→</button>
+        <button id="rand">Surprise</button>
+        <button class="preset" data-id="khi044lm">Standard</button>
+        <button class="preset" data-id="vnskyu1t">Tapri</button>
+        <button class="preset" data-id="j0mha9ox">Obsessive</button>
+      </nav>
+    </header>
+
+    <section class="top">
+      <div class="head">
+        <h1 class="name"><span id="name" contenteditable="true" spellcheck="false" aria-label="Tea name, editable" title="Click to rename"></span></h1>
+        <div class="blurb"><p id="taste"></p><p class="meta" id="meta"></p></div>
+      </div>
+      <div class="ings">
+        <h2 class="h" id="ingH">Ingredients:</h2>
+        <ul class="tiles" id="tiles"></ul>
+      </div>
+    </section>
+
+    <section class="bottom">
+      <figure>
+        <div id="chart" role="img" aria-label="Temperature of the pot over time, numbered where each step adds something"></div>
+        <figcaption id="fig"></figcaption>
+      </figure>
+      <div class="steps">
+        <h2 class="h" id="insH">Instructions:</h2>
+        <ol id="steps"></ol>
+      </div>
+    </section>
+  </article>
+
+  <footer class="foot">
+    <span class="langs" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">English</button>
+      <button data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+      <button data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+    </span>
+    <span class="tools"><button class="act" id="copy">Copy recipe</button><button class="act" id="save">Save as image</button><span class="note" id="note"></span></span>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="data/chai.js"></script>
+<script src="card.js"></script>
+</body>
+</html>

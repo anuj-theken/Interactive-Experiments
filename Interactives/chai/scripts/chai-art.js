@@ -33,6 +33,30 @@
     const boils = R.boils == null ? (col ? 1 : 0) : Math.max(1, Math.min(3, R.boils === 4 ? 3 : R.boils));
     const steamAt = (y, n) => col && !o.still ? Array.from({ length: n }, (_, i) => `<path class="steam s${i}" d="M${100 + (i - (n - 1) / 2) * 18} ${y} q-7 -10 0 -20 q7 -10 0 -20" fill="none" stroke="#A89A88" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>`).join('') : '';
     let g = `<ellipse cx="100" cy="214" rx="78" ry="7" fill="#2A1E14" opacity=".1"/>`;
+    // The hand-drawn vessels (scripts/illus.js), with the reader's chai poured into each in its own shade.
+    const IL = window.ILLUS || {}, vt = type === 'other' ? 'glass' : type;
+    if (IL['V_' + vt]) {
+      const img = `<image href="${IL['V_' + vt]}" x="0" y="0" width="200" height="230"/>`;
+      if (vt === 'glass') {
+        // the glass is see-through: the chai is multiplied into it, so the ridges and outline show through
+        const xl = y => 45 + (y - 35) * .145, xr = y => 154 - (y - 35) * .145, yL = 58, yB = 196;
+        g += steamAt(28, boils) + img;
+        if (col) {
+          g += `<defs><clipPath id="${id}c"><path d="M${xl(yL)} ${yL} L${xr(yL)} ${yL} L${xr(yB)} ${yB} L${xl(yB)} ${yB}Z"/></clipPath></defs><g clip-path="url(#${id}c)">`;
+          g += `<rect x="0" y="${yL}" width="200" height="${yB - yL}" fill="${col}" style="mix-blend-mode:multiply"/>`;
+          if (milky) g += `<rect x="0" y="${yL}" width="200" height="7" fill="${froth}" style="mix-blend-mode:multiply"/>`;
+          (o.float || []).slice(0, 4).forEach((k, i) => { const x = 76 + (i % 2) * 34 + (i > 1 ? 8 : 0), y = 100 + Math.floor(i / 2) * 40 + (i % 2) * 12; g += `<g transform="translate(${x} ${y}) rotate(${i * 37 - 30}) scale(.46) translate(-24 -24)" opacity=".85">${ICON.g(k)}</g>`; });
+          g += `</g><ellipse cx="${(xl(yL) + xr(yL)) / 2}" cy="${yL}" rx="${(xr(yL) - xl(yL)) / 2 - 1}" ry="4" fill="${surf}" opacity=".9"/>`;
+        }
+      } else {
+        // cup, mug and tumbler: the chai shows as the surface inside the rim
+        const top = { cup: [101, 108, 55, 5.6, 92], mug: [122, 42, 51, 5.5, 28], tumbler: [100, 39, 41, 4.2, 26] }[vt];
+        g += steamAt(top[4], boils) + img;
+        if (col) g += `<ellipse cx="${top[0]}" cy="${top[1]}" rx="${top[2]}" ry="${top[3]}" fill="${milky ? froth : col}"/><ellipse cx="${top[0]}" cy="${top[1] + .6}" rx="${top[2] * .82}" ry="${top[3] * .72}" fill="${col}"/>`;
+      }
+      if (!col && o.emptyLabel !== false) g += `<text x="100" y="${vt === 'cup' ? 160 : 130}" text-anchor="middle" font-family="'IM Fell English', Georgia, serif" font-style="italic" font-size="14" fill="${ink}" opacity=".55">empty</text>`;
+      return `<svg class="vessel" viewBox="0 0 200 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${g}</svg>`;
+    }
     if (type === 'glass' || type === 'other') {
       const xl = y => 52 + (y - 36) / 164 * 14, xr = y => 148 - (y - 36) / 164 * 14, yL = 60;
       g += steamAt(30, boils);

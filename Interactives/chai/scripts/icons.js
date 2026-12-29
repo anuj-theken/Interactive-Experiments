@@ -59,6 +59,9 @@
   const COL = { water: '#9CCFDC', milk: '#F4F1EA', ctc: '#4A2412', leaf: '#4A7A5A', dust: '#6B3A1E', bag: '#F1E3C8', darjeeling: '#8DB26A', assam: '#7A2F22', green: '#9CC97A', unsure: '#B5A795', nilgiri: '#4A7A5A',
     sugar: '#EDE6DA', jaggery: '#B5702C', honey: '#E8A93A', free: '#9CC3A8', ginger: '#D9A75A', cardamom: '#8AAE5C', clove: '#5A2D18', cinnamon: '#A8582E', pepper: '#2E2A26', tulsi: '#6B3B6E', mint: '#53B07A', masala: '#C8423A', lemongrass: '#9BBF4A', saunf: '#A9B86A', saffron: '#D2361E', lemon: '#E2C02E' };
   P.nilgiri = P.leaf;
+  // The hand-drawn illustrations replace the drawn icons wherever one exists (scripts/illus.js).
+  Object.entries(window.ILLUS || {}).forEach(([k, src]) => { P[k] = `<image href="${src}" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>`; });
+  if (P.v_cup) P.cup = P.v_cup;
   function ICON(name, cls) { return `<svg class="${cls || 'ic'}" viewBox="0 0 48 48" aria-hidden="true">${P[name] || P.unsure}</svg>`; }
   ICON.g = name => P[name] || P.unsure;
   ICON.col = name => COL[name] || '#B5A795';

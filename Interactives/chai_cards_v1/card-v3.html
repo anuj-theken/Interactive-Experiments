@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Chai Recipe Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Minimal: white paper, one ink, one green for the ingredients, the cup's own colour for the tea. No frames, no texture. */
+:root {
+  color-scheme: light;
+  --page: #f1f0ec; --paper: #fbfaf7; --ink: #1f2420; --ink-2: #7a7f78; --hair: #e3e2dc; --green: #3c6a48;
+  --cup: #b07a45;
+  --serif: 'Noto Serif', 'Noto Serif Devanagari', 'Noto Serif Tamil', Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.6 var(--serif); }
+.page { height: 100vh; display: flex; flex-direction: column; gap: 10px; padding: 12px 20px 16px; max-width: 1440px; margin: 0 auto; }
+button, select { font: inherit; color: inherit; }
+
+/* picker: quiet, outside the card */
+.picker { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); flex: none; }
+.picker select { font-size: 13px; background: transparent; border: 0; border-bottom: 1px solid var(--hair); padding: 3px 2px; max-width: 320px; min-width: 0; flex: 0 1 320px; }
+.picker button { background: none; border: 0; padding: 3px 8px; cursor: pointer; color: var(--ink-2); border-radius: 999px; }
+.picker button:hover { color: var(--ink); background: var(--hair); }
+
+/* the card */
+.card { flex: 1 1 auto; min-height: 0; background: var(--paper); border-radius: 18px; padding: 28px 36px 24px;
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr); gap: 40px; }
+.card > * { min-width: 0; min-height: 0; }
+
+/* left: name, one line about the reader, the cup with what goes in */
+.left { display: flex; flex-direction: column; }
+.name { margin: 0; font: 600 clamp(32px, 5.6vh, 52px)/1.05 var(--serif); letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.name [contenteditable] { outline: none; border-bottom: 1px dashed transparent; min-width: 1ch; overflow-wrap: anywhere; cursor: text; }
+.name [contenteditable]:hover, .name [contenteditable]:focus { border-bottom-color: var(--ink-2); }
+.name .pen { font-size: 14px; color: var(--ink-2); cursor: pointer; border: 0; background: none; padding: 2px; opacity: .6; }
+.meta { color: var(--ink-2); font-size: 14px; margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.meta .sw { width: 12px; height: 12px; border-radius: 50%; background: var(--cup); display: inline-block; vertical-align: -1px; margin-right: 4px; }
+.stage { position: relative; flex: 1 1 auto; min-height: 0; }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.vessel { position: absolute; }
+.vessel svg { position: static; display: block; }
+.it { position: absolute; transform: translate(-50%, -50%); text-align: center; width: 120px; pointer-events: none; }
+.it img { display: block; margin: 0 auto 2px; object-fit: contain; }
+.it span { font-size: 12.5px; color: var(--ink-2); line-height: 1.2; display: block; }
+
+/* right: the paragraph, then the pot's journey */
+.right { display: flex; flex-direction: column; gap: 18px; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+html:lang(hi) .label, html:lang(ta) .label { letter-spacing: 0; text-transform: none; font-size: 13px; }
+.langs { display: inline-flex; gap: 2px; }
+.langs button { background: none; border: 0; padding: 2px 8px; font-size: 13px; color: var(--ink-2); cursor: pointer; border-radius: 999px; }
+.langs button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+.para { margin: 8px 0 0; font-size: 16px; line-height: 1.75; overflow: auto; scrollbar-width: thin; }
+.para:lang(hi), .para:lang(ta) { font-size: 15px; line-height: 1.9; }
+.para .ing { color: var(--green); }
+.recipe { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.journey { flex: 1 1 200px; min-height: 180px; display: flex; flex-direction: column; border-top: 1px solid var(--hair); padding-top: 14px; }
+#chart { flex: 1 1 auto; min-height: 0; width: 100%; }
+.tools { display: flex; gap: 14px; align-items: center; font-size: 13px; flex: none; }
+.tools button { background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 4px; }
+.tools button:hover { text-decoration-color: var(--ink); }
+.tools button:disabled { opacity: .5; cursor: progress; }
+.note { color: var(--ink-2); }
+.tools .src { margin-left: auto; color: var(--ink-2); font-size: 12px; }
+
+@media (max-width: 980px), (max-height: 600px) {
+  .page { height: auto; padding: 10px 12px 24px; }
+  .card { display: flex; flex-direction: column; gap: 24px; padding: 22px 18px; }
+  .stage { flex: none; }
+  .para { overflow: visible; }
+  .journey { flex: none; }
+  #chart { flex: none; height: 280px; }
+  .tools .src { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="picker">
+    <select id="pick" aria-label="Choose a recipe"></select>
+    <button id="prev" aria-label="Previous recipe">←</button>
+    <button id="next" aria-label="Next recipe">→</button>
+    <button id="rand">Surprise me</button>
+    <button class="preset" data-id="khi044lm">Standard</button>
+    <button class="preset" data-id="vnskyu1t">Tapri</button>
+    <button class="preset" data-id="j0mha9ox">Obsessive</button>
+  </div>
+
+  <article class="card" id="card">
+    <section class="left">
+      <h1 class="name"><span id="name" contenteditable="true" spellcheck="false" aria-label="Tea name, editable"></span><button class="pen" id="pen" aria-label="Edit name">✎</button></h1>
+      <div class="meta" id="meta"></div>
+      <div class="stage" id="stage" aria-label="The cup, with everything that goes into it"></div>
+    </section>
+
+    <section class="right">
+      <div class="recipe">
+        <div class="bar">
+          <span class="label" id="howto">How it’s made</span>
+          <span class="langs" role="group" aria-label="Language">
+            <button data-lang="en" aria-pressed="true">EN</button>
+            <button data-lang="hi" aria-pressed="false" lang="hi">हिन्दी</button>
+            <button data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+          </span>
+        </div>
+        <p class="para" id="para" lang="en"></p>
+      </div>
+      <div class="journey">
+        <span class="label" id="journeyH">The pot’s journey</span>
+        <div id="chart" role="img" aria-label="Temperature of the pot over time, with each ingredient marked where it goes in"></div>
+      </div>
+      <div class="tools"><button id="copy">Copy recipe</button><button id="save">Save as image</button><span class="note" id="note"></span><span class="src">First Principles chai survey</span></div>
+    </section>
+  </article>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="data/chai.js"></script>
+<script src="data/illus.js"></script>
+<script src="card-v3.js"></script>
+</body>
+</html>
